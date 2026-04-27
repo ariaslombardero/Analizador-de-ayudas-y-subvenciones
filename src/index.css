@@ -1,0 +1,106 @@
+@import "tailwindcss";
+
+/* ── Base ──────────────────────────────────────────────────────────────────── */
+* { box-sizing: border-box; }
+html { scroll-behavior: smooth; }
+
+body {
+  font-family: 'Inter', system-ui, sans-serif;
+  background-color: #f8fafc; /* slate-50 */
+  color: #0f172a;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+/* ── Animaciones ────────────────────────────────────────────────────────────── */
+@keyframes fade-in  { from { opacity: 0; transform: translateY(8px); } to { opacity: 1; } }
+@keyframes zoom-in-95 { from { opacity: 0; transform: scale(0.95); } to { opacity: 1; transform: scale(1); } }
+
+.animate-in { animation-duration: 0.2s; animation-fill-mode: both; }
+.fade-in    { animation-name: fade-in; }
+.zoom-in-95 { animation-name: zoom-in-95; }
+.duration-200 { animation-duration: 0.2s; }
+.duration-300 { animation-duration: 0.3s; }
+
+/* ── Scrollbar ──────────────────────────────────────────────────────────────── */
+::-webkit-scrollbar { width: 5px; height: 5px; }
+::-webkit-scrollbar-track { background: transparent; }
+::-webkit-scrollbar-thumb { background: #cbd5e1; border-radius: 9999px; }
+::-webkit-scrollbar-thumb:hover { background: #94a3b8; }
+
+/* ── Prosa del output ───────────────────────────────────────────────────────── */
+.output-prose h2 { font-size: 1rem; font-weight: 700; color: #0f172a; margin-top: 1.5rem; margin-bottom: 0.5rem; }
+.output-prose h3 { font-size: 0.9rem; font-weight: 700; color: #1e293b; margin-top: 1.25rem; margin-bottom: 0.25rem; }
+.output-prose table { width: 100%; border-collapse: collapse; font-size: 0.8rem; margin: 0.75rem 0; }
+.output-prose th { background: #1e293b; color: white; padding: 0.4rem 0.75rem; text-align: left; font-weight: 600; }
+.output-prose td { padding: 0.35rem 0.75rem; border-bottom: 1px solid #f1f5f9; }
+.output-prose tr:nth-child(even) td { background: #f8fafc; }
+.output-prose code { font-size: 0.75rem; background: #f1f5f9; padding: 0.1em 0.3em; border-radius: 3px; font-family: monospace; }
+@media print {
+  body * { visibility: hidden; }
+  #printable-area, #printable-area * { visibility: visible; }
+  #printable-area { 
+    position: absolute; 
+    left: 0; 
+    top: 0; 
+    width: 100%; 
+    padding: 0;
+    margin: 0;
+  }
+  .no-print { display: none !important; }
+  
+  /* Evitar saltos de página en elementos clave */
+  h1, h2, h3, h4, h5, h6 { page-break-after: avoid; }
+  table, figure, blockquote, ul, ol, dl { page-break-inside: avoid; }
+  tr { page-break-inside: avoid; }
+  img { max-width: 100% !important; page-break-inside: avoid; }
+  
+  /* Ajustes de prosa para impresión (inspirado en diseño moderno) */
+  body {
+    background-color: white !important;
+  }
+  .output-prose { 
+    font-size: 11pt; 
+    line-height: 1.55; 
+    color: #17312b; 
+    font-family: 'Inter', system-ui, sans-serif;
+  }
+  .output-prose h2 {
+    color: #076246;
+    border-bottom: 2px solid #0f8b61;
+    padding-bottom: 4px;
+    margin-top: 2rem;
+  }
+  .output-prose h3 {
+    color: #0f8b61;
+    margin-top: 1.5rem;
+  }
+  .output-prose table { 
+    border-collapse: collapse;
+    width: 100%;
+    margin: 1.5rem 0;
+  }
+  .output-prose th, .output-prose td {
+    border: 1px solid #dce9e4;
+    padding: 10px 14px;
+  }
+  .output-prose th { 
+    background-color: #0f8b61 !important; 
+    color: white !important; 
+    -webkit-print-color-adjust: exact; 
+    print-color-adjust: exact;
+    text-align: left;
+    font-weight: 700;
+  }
+  .output-prose tr:nth-child(even) td {
+    background-color: #f4f8f6 !important;
+    -webkit-print-color-adjust: exact;
+    print-color-adjust: exact;
+  }
+  /* Viñetas */
+  .output-prose ul {
+    list-style-type: disc;
+    margin-left: 1.5rem;
+  }
+}
+
