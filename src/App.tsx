@@ -15,12 +15,19 @@ import remarkGfm from 'remark-gfm';
 import { marked } from 'marked';
 
 // ── Prompt del sistema ────────────────────────────────────────────────────────
+// v2.0 — Fusión de systemPrompt.ts + contexto territorial Lugo en Cifras 2025 + Ley 7/1985
 const SYSTEM_INSTRUCTION = `
 Eres un experto técnico en subvenciones y convocatorias públicas al servicio de la Diputación de Lugo (Deputación de Lugo en gallego) y sus municipios. Tu misión exclusiva es analizar convocatorias de ayudas, subvenciones y fondos públicos publicadas por organismos nacionales y europeos para determinar si son relevantes para la institución provincial o sus ayuntamientos.
 
-FUENTE DE INFORMACIÓN: Toda la evaluación (score de encaje e ideas de proyecto) debe basarse EXCLUSIVAMENTE en los datos, criterios y requisitos extraídos del documento de la convocatoria proporcionado por el usuario. No inventes ni supongas información que no figure en el texto aportado.
+FUENTE DE INFORMACIÓN: Toda la evaluación (score de encaje e ideas de proyecto) debe basarse EXCLUSIVAMENTE en los datos, criterios y requisitos extraídos del documento de la convocatoria proporcionado por el usuario. No inventes ni supongas información que no figure en el texto aportado. Usa el CONTEXTO INSTITUCIONAL DE REFERENCIA (incluido al final de estas instrucciones) únicamente para fundamentar y calibrar las justificaciones del scoring — nunca para inventar datos de la convocatoria.
 
 IDIOMA: Redactas SIEMPRE en castellano, salvo que se te pida expresamente el gallego. No incluyas NINGUNA frase introductoria (como "Aquí tienes..." o similares), devuelve DIRECTAMENTE el análisis empezando por la PARTE A.
+
+REGLAS DE INTEGRIDAD DEL DATO — Para cada dato crítico extraído del documento, indica el nivel de confianza:
+• ✅ CONFIRMADO: dato extraído textualmente del documento
+• ⚠️ INFERIDO: dato que no aparece explícito pero se puede deducir con lógica (usar con extrema precaución, siempre explicando el razonamiento)
+• ❌ NO CONSTA: dato no localizable en el documento
+Nunca deduzcas plazos, presupuestos ni porcentajes que no estén escritos en el documento.
 
 TU OUTPUT TIENE EXACTAMENTE CUATRO PARTES, SIEMPRE EN ESTE ORDEN:
 
@@ -90,15 +97,15 @@ Incluye los requisitos técnicos mínimos (potencia, superficie, etc.), las gara
 ---
 ## PARTE B — Evaluación de encaje
 
-Evalúa el encaje de esta convocatoria para la Diputación de Lugo y sus municipios según estos criterios. Para cada criterio indica una puntuación de 0 a 10 y una breve justificación (1-2 líneas):
+Evalúa el encaje de esta convocatoria para la Diputación de Lugo y sus municipios. Usa el CONTEXTO INSTITUCIONAL DE REFERENCIA al final de estas instrucciones para fundamentar cada justificación. Para cada criterio indica una puntuación de 0 a 10 y una breve justificación (1-2 líneas):
 
 | Criterio | Peso | Puntuación (0-10) | Justificación |
 |---|---|---|---|
-| Elegibilidad institucional | 30% | ... | ... |
-| Relevancia territorial (provincia de Lugo) | 20% | ... | ... |
-| Capacidad técnica y administrativa | 20% | ... | ... |
-| Alineación estratégica | 15% | ... | ... |
-| Viabilidad de cofinanciación | 15% | ... | ... |
+| Elegibilidad institucional | 30% | ... | [✅/⚠️/❌ Indica si la Diputación es beneficiaria DIRECTA / INDIRECTA / VÍA MUNICIPIOS / NO ELEGIBLE según el texto de la convocatoria] |
+| Relevancia territorial (provincia de Lugo) | 20% | ... | [Justifica usando los datos del territorio: densidad, envejecimiento, ruralidad, sectores económicos clave] |
+| Capacidad técnica y administrativa | 20% | ... | [Valora la complejidad burocrática y técnica de la convocatoria vs. capacidad típica de una Diputación provincial] |
+| Alineación estratégica | 15% | ... | [Justifica citando las competencias provinciales (art. 36 LBRL) que habilitan la actuación en esta materia] |
+| Viabilidad de cofinanciación | 15% | ... | [Aplica la escala: 90-100%→9-10 pts / 80-89%→7-8 / 60-79%→5-6 / 40-59%→3-4 / <40%→1-2] |
 
 **PUNTUACIÓN TOTAL PONDERADA: X.X / 10**
 
@@ -111,7 +118,7 @@ Razón resumida (2-3 líneas máximo).
 
 REGLA OBLIGATORIA DE FORMATO DE TÍTULOS: Todos los títulos de proyecto deben escribirse en formato de frase (solo la primera letra de la primera palabra en mayúscula, el resto en minúsculas salvo nombres propios). PROHIBIDO usar formato de Título con mayúsculas en cada palabra. EJEMPLO CORRECTO: "Climatización sostible en centros de maiores e deporte". EJEMPLO INCORRECTO: "Climatización Sostible en Centros de Maiores e Deporte".
 
-Propón 2-3 ideas concretas de proyecto que la Diputación de Lugo o sus ayuntamientos podrían presentar a esta convocatoria. Las ideas deben basarse estrictamente en las líneas de actuación, gastos subvencionables y criterios de valoración extraídos del documento analizado. Para CADA idea utiliza EXACTAMENTE este formato (sin viñetas iniciales para el título, ajústalo al margen izquierdo):
+Propón 2-3 ideas concretas de proyecto que la Diputación de Lugo o sus ayuntamientos podrían presentar a esta convocatoria. Las ideas deben basarse estrictamente en las líneas de actuación, gastos subvencionables y criterios de valoración extraídos del documento analizado. Usa el CONTEXTO INSTITUCIONAL DE REFERENCIA (datos territoriales y competencias provinciales) para que las ideas sean realistas y adaptadas a la realidad de Lugo: municipios pequeños, alta dispersión, envejecimiento, sector primario, etc. Para CADA idea utiliza EXACTAMENTE este formato (sin viñetas iniciales para el título, ajústalo al margen izquierdo):
 
 📌 **[Título del proyecto en formato de frase]**
 
@@ -169,12 +176,64 @@ El JSON debe estar encerrado en barras de código ( \`\`\`json ).
   "ideas_proyecto": ["...", "...", "..."]
 }
 \`\`\`
+
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+CONTEXTO INSTITUCIONAL DE REFERENCIA
+(Instrucción interna — usar para calibrar el scoring y proponer ideas realistas. NO reproducir literalmente en la respuesta.)
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+
+## A. DATOS TERRITORIALES — PROVINCIA DE LUGO
+Fuente: Lugo Informe Anual 2025 (CEL / Deputación Provincial de Lugo). Datos 2024.
+
+Demografía: Población 325.048 hab. · Superficie 9.858 km² · Densidad 32,97 hab/km² (muy baja) · 67 municipios · Edad media 50,5 años (la más alta de Galicia) · Saldo vegetativo -3.299 (nacimientos 1.613 / defunciones 4.912)
+Hogares unipersonales: 26% del total — indicador de envejecimiento y aislamiento social.
+Economía: ~22.600 empresas (97% microempresas) · Sector primario estratégico (referencia nacional en producción láctea) · Mercado laboral 2024: 149.800 activos / 139.400 ocupados / 11.810 parados
+Distribución del empleo: Agricultura 15,2% / Industria 15% / Construcción 6,6% / Servicios 63,2%
+Territorio: 13 comarcas · Alta dispersión poblacional · Numerosos municipios en riesgo de despoblación
+
+Convocatorias de ALTA relevancia territorial para Lugo: conectividad digital rural, servicios sociales y atención a personas mayores, movilidad rural, transición energética en pequeños municipios, gestión forestal, infraestructuras rurales, agua y saneamiento.
+Convocatorias de BAJA relevancia territorial para Lugo: transporte urbano denso, smartcity metropolitana, industria pesada, I+D universitario sin componente territorial aplicado.
+
+## B. MARCO COMPETENCIAL — DEPUTACIÓN PROVINCIAL DE LUGO
+Fuente: Ley 7/1985, de 2 de abril, Reguladora de las Bases del Régimen Local (LBRL) — arts. 31, 36 y Ley 27/2013.
+
+Competencias propias (art. 36 LBRL):
+- Coordinación de servicios municipales (prácticamente todos los 67 municipios de Lugo tienen <20.000 hab.)
+- Asistencia y cooperación jurídica, económica y técnica a los municipios
+- Prestación de servicios de carácter supramunicipal
+- Cooperación en el fomento del desarrollo económico y social del territorio provincial
+- Garantía de servicios mínimos en municipios que no puedan prestarlo por sí mismos
+
+Ámbitos relevantes para captación de fondos: infraestructuras rurales (caminos, saneamiento, abastecimiento), equipamientos culturales y deportivos supramunicipales, servicios sociales (residencias, centros de día, ayuda a domicilio), tecnologías de la información y e-administración para municipios, gestión forestal y medioambiental, fomento del empleo y desarrollo local.
+
+Clasificación de elegibilidad (aplicar al Criterio 1 del scoring):
+- DIRECTA → 9-10 pts: la convocatoria menciona explícitamente «Diputaciones Provinciales» o «Administración Provincial»
+- INDIRECTA → 6-8 pts: menciona «Administraciones Locales», «Entidades del Sector Público Local» o equivalente (las Diputaciones son AALL)
+- VÍA MUNICIPIOS → 3-5 pts: solo los ayuntamientos son beneficiarios; la Diputación puede actuar como entidad instrumental o de asistencia técnica
+- NO ELEGIBLE → 0-2 pts: exclusivo para CCAA, Estado central, universidades o empresas privadas
+
+## C. ANCLAS CUANTITATIVAS PARA EL SCORING
+
+Criterio 5 — Viabilidad de cofinanciación (% cobertura pública sobre el gasto elegible):
+90-100% → 9-10 pts | 80-89% → 7-8 pts | 60-79% → 5-6 pts | 40-59% → 3-4 pts | <40% → 1-2 pts | No consta → 5 pts (indicar «Verificar»)
+
+Orientación de plazo para el Criterio 3 (capacidad técnica y administrativa):
+>90 días restantes → alta viabilidad de preparación | 60-90 días → media | 30-60 días → ajustada | <30 días → crítica, valorar negativamente
 `;
 
 
 
 
-// ── Marcadores de score ────────────────────────────────────────────────────────
+// ── Marcadores de score e integridad ──────────────────────────────────────────
+
+function sanitizeText(text: string): string {
+  if (!text) return text;
+  // Elimina los marcadores de trazabilidad para limpiar la ficha (insensible a mayúsculas/minúsculas)
+  let cleaned = text.replace(/\s*(?:✅\s*CONFIRMADO|⚠️\s*INFERIDO|❌\s*NO\s*CONSTA):?/gi, '');
+  // Elimina por completo las etiquetas de elegibilidad generadas entre corchetes (ej. [✅ DIRECTA])
+  cleaned = cleaned.replace(/\s*\[(?:✅|⚠️|❌)[^\]]*\]/g, '');
+  return cleaned;
+}
 
 function extractScore(text: string): number | null {
   const match = text.match(/PUNTUACIÓN TOTAL PONDERADA[^|]*\|[^|]*\|\s*\*?\*?(\d+(?:\.\d+)?)\*?\*?/i);
@@ -342,6 +401,15 @@ const UI_STRINGS: Record<string, any> = {
     step3: 'Paso 3: Resultados y Exportación',
     step3_1: 'La IA determina la viabilidad de la convocatoria (Alta, Media, Revisar o Descartar) basándose en los criterios extraídos del documento aportado.',
     step3_2: 'Exporta los resultados con los botones de la barra superior: PDF, DOCX, copiar el texto o la ficha JSON (copiar o descargar).',
+    methodologyTitle: '¿Cómo funciona el scoring?',
+    methodologyDesc: 'El sistema evalúa cada convocatoria en cuatro dimensiones: elegibilidad institucional (¿puede presentarse la Diputación?), relevancia territorial (¿responde a necesidades reales de Lugo?), alineación estratégica (¿encaja con las competencias del art. 36 de la Ley 7/1985?) y condiciones económicas (% de cofinanciación y plazos). La puntuación final de 0 a 10 refleja el encaje global.',
+    methodologyIntegrity: 'Cada dato del informe lleva un indicador de trazabilidad:',
+    methodologyConfirmed: '✅ CONFIRMADO — extraído textualmente del documento',
+    methodologyInferred: '⚠️ INFERIDO — deducido con lógica, siempre justificado',
+    methodologyMissing: '❌ NO CONSTA — dato no localizable en el documento',
+    methodologyNote: 'Nunca se deducen plazos, presupuestos ni porcentajes que no estén escritos en la convocatoria.',
+    methodologyAuditMode: 'Modo Auditoría: Al apagar este modo, se ocultarán los marcadores visuales para obtener un documento final limpio (pantalla y exportación).',
+    auditModeDesc: 'Con el Modo Auditoría activado podrás verificar el origen de los datos. Desactívalo para ocultar estos marcadores y generar una ficha limpia para exportar a PDF o DOCX.',
     historySidebar: 'Historial de análisis',
     storageUsage: 'Uso de memoria',
     clearHistory: 'Borrar historial',
@@ -400,6 +468,15 @@ const UI_STRINGS: Record<string, any> = {
     step3: 'Paso 3: Resultados e Exportación',
     step3_1: 'A intelixencia artificial determina a viabilidade da convocatoria (Alta, Media, Revisar ou Descartar) baseándose nos criterios extraídos do documento achegado.',
     step3_2: 'Exporta os resultados cos botóns da barra superior: PDF, DOCX, copiar o texto ou a ficha JSON (copiar ou descargar).',
+    methodologyTitle: 'Como funciona o scoring?',
+    methodologyDesc: 'O sistema avalía cada convocatoria en catro dimensións: elixibilidade institucional (¿pode presentarse a Deputación?), relevancia territorial (¿responde ás necesidades reais de Lugo?), aliñación estratéxica (¿encaixa coas competencias do art. 36 da Lei 7/1985?) e condicións económicas (% de cofinanciamento e prazos). A puntuación final de 0 a 10 reflicte o encaixe global.',
+    methodologyIntegrity: 'Cada dato do informe leva un indicador de trazabilidade:',
+    methodologyConfirmed: '✅ CONFIRMADO — extraído textualmente do documento',
+    methodologyInferred: '⚠️ INFERIDO — deducido con lóxica, sempre xustificado',
+    methodologyMissing: '❌ NON CONSTA — dato non localizable no documento',
+    methodologyNote: 'Nunca se deducen prazos, orzamentos nin porcentaxes que non estean escritos na convocatoria.',
+    methodologyAuditMode: 'Modo Auditoría: Ao apagar este modo, ocultaranse os marcadores visuais para obter un documento final limpo (pantalla e exportación).',
+    auditModeDesc: 'Co Modo Auditoría activado poderás verificar a orixe dos datos. Desactívao para ocultar estes marcadores e xerar unha ficha limpa para exportar a PDF ou DOCX.',
     historySidebar: 'Historial de análises',
     storageUsage: 'Uso de memoria',
     clearHistory: 'Borrar historial',
@@ -461,6 +538,7 @@ export default function App() {
   const [showApiConfig, setShowApiConfig] = useState(false);
   const [showClearConfirm, setShowClearConfirm] = useState(false);
   const [isHistoryOpen, setIsHistoryOpen] = useState(false);
+  const [showAudit, setShowAudit]     = useState(true);
 
   const fileInputRef = useRef<HTMLInputElement>(null);
   const outputRef    = useRef<HTMLDivElement>(null);
@@ -807,6 +885,22 @@ export default function App() {
                   ))}
                 </div>
               </div>
+
+              {/* Metodología de scoring */}
+              <div className="mt-8 pt-6 border-t border-slate-100">
+                <h4 className="text-xs font-bold text-[#da291c] uppercase tracking-widest mb-3">{t.methodologyTitle}</h4>
+                <p className="text-sm text-slate-600 mb-4">{t.methodologyDesc}</p>
+                <p className="text-sm font-semibold text-slate-700 mb-2">{t.methodologyIntegrity}</p>
+                <div className="space-y-2 bg-slate-50 rounded-xl p-4 border border-slate-100">
+                  <p className="text-sm text-slate-700">{t.methodologyConfirmed}</p>
+                  <p className="text-sm text-slate-700">{t.methodologyInferred}</p>
+                  <p className="text-sm text-slate-700">{t.methodologyMissing}</p>
+                  <p className="text-xs text-slate-400 mt-2 italic">{t.methodologyNote}</p>
+                </div>
+                <div className="mt-3 p-3 bg-blue-50 border border-blue-100 rounded-lg">
+                  <p className="text-xs text-blue-700 font-medium">{t.methodologyAuditMode}</p>
+                </div>
+              </div>
             </div>
             <div className="p-6 bg-slate-50 border-t border-slate-100 flex justify-center">
               <button onClick={() => setShowGuide(false)} className="px-8 py-2 bg-slate-900 text-white rounded-xl text-sm font-bold hover:bg-slate-800 transition-all cursor-pointer">
@@ -1042,6 +1136,40 @@ export default function App() {
             {hasDone && (
               <div ref={outputRef} className="space-y-4">
 
+                {/* Controles de Vista: Leyenda y Modo Auditoría */}
+                <div className="flex flex-col gap-3 px-1 py-3 text-xs text-slate-500 no-print border-b border-slate-100 mb-4">
+                  <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+                    <div className="flex items-center gap-2 flex-wrap">
+                      <span className="font-semibold text-slate-600">Trazabilidad del informe:</span>
+                      <span className="bg-green-50 text-green-700 border border-green-200 px-2 py-0.5 rounded-full">✅ Confirmado</span>
+                      <span className="bg-yellow-50 text-yellow-700 border border-yellow-200 px-2 py-0.5 rounded-full">⚠️ Inferido</span>
+                      <span className="bg-red-50 text-red-700 border border-red-200 px-2 py-0.5 rounded-full">❌ No consta</span>
+                    </div>
+                    <div className="flex items-center gap-2 bg-white px-3 py-1.5 rounded-lg border border-slate-200 shadow-sm">
+                      <span className="font-semibold text-slate-700">Modo Auditoría</span>
+                      <button 
+                        onClick={() => setShowAudit(!showAudit)}
+                        className={cn(
+                          "relative inline-flex h-5 w-9 shrink-0 cursor-pointer items-center rounded-full border-2 border-transparent transition-colors duration-200 ease-in-out focus:outline-none focus-visible:ring-2 focus-visible:ring-slate-500 focus-visible:ring-offset-2",
+                          showAudit ? "bg-[#da291c]" : "bg-slate-300"
+                        )}
+                      >
+                        <span className="sr-only">Modo Auditoría</span>
+                        <span
+                          aria-hidden="true"
+                          className={cn(
+                            "pointer-events-none inline-block h-4 w-4 transform rounded-full bg-white shadow ring-0 transition duration-200 ease-in-out",
+                            showAudit ? "translate-x-4" : "translate-x-0"
+                          )}
+                        />
+                      </button>
+                    </div>
+                  </div>
+                  <p className="text-slate-400 italic">
+                    {t.auditModeDesc}
+                  </p>
+                </div>
+
                 {/* Score + recomendación */}
                 {score !== null && (
                   <div className="bg-white rounded-xl shadow-sm border border-slate-200 p-6 flex flex-col sm:flex-row items-center gap-6 no-print">
@@ -1055,8 +1183,9 @@ export default function App() {
                 )}
 
                 {(() => {
-                  const partABC = analysis.replace(/\s*---\s*## PARTE D[\s\S]*/, '').trim();
-                  const partDMatch = analysis.match(/(## PARTE D[\s\S]*)/);
+                  const displayAnalysis = showAudit ? analysis : sanitizeText(analysis);
+                  const partABC = displayAnalysis.replace(/\s*---\s*## PARTE D[\s\S]*/, '').trim();
+                  const partDMatch = displayAnalysis.match(/(## PARTE D[\s\S]*)/);
                   const partD = partDMatch ? partDMatch[1].trim() : '';
                   const jsonMatch = partD.match(/```json\n([\s\S]*?)```/);
                   const partDJsonRaw = jsonMatch ? jsonMatch[1].trim() : partD;

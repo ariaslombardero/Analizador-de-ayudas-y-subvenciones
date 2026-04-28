@@ -1,4 +1,4 @@
-# 📋 Analizador de Convocatorias (MencIA)
+# 📋 Analizador de ayudas y subvenciones
 
 <div align="center">
 
@@ -9,7 +9,16 @@
 ![Gemini AI](https://img.shields.io/badge/google%20gemini-8E75B2?style=for-the-badge&logo=google%20gemini&logoColor=white)
 ![Estado](https://img.shields.io/badge/Estado-Activo-success?style=for-the-badge)
 
-**Herramienta institucional avanzada diseñada para la Diputación Provincial de Lugo que automatiza el análisis de convocatorias de subvenciones, ayudas y fondos públicos utilizando Inteligencia Artificial.**
+**Herramienta institucional avanzada diseñada para automatizar el análisis de convocatorias de subvenciones, ayudas y fondos públicos utilizando Inteligencia Artificial.**
+
+<br/>
+
+<div align="center">
+  <img src="thumbnail1.png" width="49%" alt="Vista previa de la interfaz del Analizador de Subvenciones" />
+  <img src="thumbnail2.png" width="49%" alt="Vista previa del informe generado" />
+</div>
+
+<br/>
 
 [🚀 Características](#-características) · [🏗️ Arquitectura](#️-arquitectura) · [🌍 Soporte multiidioma](#-soporte-multiidioma) · [⚡ Instalación y puesta en marcha](#-instalación-y-puesta-en-marcha)
 
@@ -21,11 +30,11 @@
 
 ---
 
-## 🎯 ¿Qué es el Analizador de Convocatorias?
+## 🎯 ¿Qué es el Analizador de ayudas y subvenciones?
 
-El **Analizador de Convocatorias** es una aplicación web moderna que transforma convocatorias públicas extensas (PDF, DOCX, TXT) en fichas técnicas estructuradas, evaluando instantáneamente su viabilidad y encaje estratégico.
+El **analizador de ayudas y subvenciones** es una aplicación web moderna que transforma convocatorias públicas extensas (PDF, DOCX, TXT) en fichas técnicas estructuradas, evaluando instantáneamente su viabilidad y encaje estratégico.
 
-La aplicación está diseñada para agilizar el trabajo diario de análisis de fondos europeos y subvenciones, permitiendo generar resúmenes ejecutivos precisos, extraer los presupuestos, plazos e inversiones mínimas, y puntuar la relevancia de la convocatoria para la provincia de Lugo.
+La aplicación está diseñada para agilizar el trabajo diario de análisis de fondos europeos y subvenciones, permitiendo generar resúmenes ejecutivos precisos, extraer los presupuestos, plazos e inversiones mínimas, y puntuar la relevancia de la convocatoria.
 
 **Nota sobre el uso:** Esta aplicación está pensada como un apoyo para facilitar la labor del personal técnico y administrativo, proporcionando un análisis sólido sobre el cual trabajar. Es fundamental destacar que la herramienta no pretende sustituir el criterio técnico, la supervisión ni la capacidad de decisión del personal especializado, sino potenciar su productividad.
 
@@ -40,9 +49,10 @@ La aplicación está diseñada para agilizar el trabajo diario de análisis de f
 
 - 📝 **Extracción Inteligente** — Procesa PDF, Word (.docx) y texto plano para extraer automáticamente presupuestos, plazos, beneficiarios y criterios de valoración.
 - 🎯 **Sistema de Scoring** — Calcula un "Score de Encaje" (0-10) basado en la relevancia territorial, elegibilidad institucional y alineación estratégica.
+- 🔍 **Trazabilidad y Modo Auditoría** — Añade marcadores de confianza (✅ Confirmado, ⚠️ Inferido, ❌ No consta) a cada dato extraído. Un interruptor (Toggle) permite alternar entre la verificación profunda (auditoría) y un formato "limpio" para generar documentación final.
 - 🔐 **Privacidad "Bring Your Own Key" (BYOK) y Modelos Locales** — Configuración segura de la API Key de Gemini o uso de modelos alojados localmente (Ollama/vLLM) directamente desde la interfaz, sin necesidad de archivos de configuración externos.
 - 🌍 **Traducción instantánea** — Cambio fluido entre Gallego y Castellano de la interfaz y los análisis en tiempo real mediante *streaming*, con sistema de caché inteligente.
-- 📄 **Exportación Profesional** — Generación de informes en formato Word (DOCX) con saltos de página inteligentes, y formato de impresión optimizado en PDF.
+- 📄 **Exportación Profesional** — Generación de informes en formato Word (DOCX) con saltos de página inteligentes, y formato de impresión optimizado en PDF. El documento se exporta automáticamente sanitizado y libre de indicadores internos, listo para su uso institucional.
 - 🧩 **Integración JSON** — Genera automáticamente bloques JSON estructurados listos para alimentar bases de datos o dashboards. La UI proporciona la **opción de copiar o descargar directamente el JSON**, manteniendo la interfaz principal limpia y enfocada en la lectura.
 - 🗂️ **Historial local** — Guardado automático de los análisis anteriores en el navegador para poder recuperarlos al instante en cualquier momento.
 - 🎨 **Diseño premium UI/UX** — Interfaz institucional limpia, con la paleta de colores oficial de MencIA, elementos dinámicos y diseño totalmente responsivo (desktop y mobile).
@@ -80,8 +90,8 @@ La aplicación está diseñada para trabajar de forma nativa en los dos idiomas 
 
 | Idioma | Estado | Uso |
 |--------|--------|-----|
-| 🏴󠁧󠁢󠁥󠁮󠁧󠁿 Gallego | ✅ Completo | Idioma principal de la interfaz por defecto. |
-| 🇪🇸 Castellano | ✅ Completo | Traducción instantánea de la interfaz y del contenido generado. |
+| 󠁧󠁢󠁥󠁮Gallego | ✅ Completo | Idioma principal de la interfaz por defecto. |
+| Castellano | ✅ Completo | Traducción instantánea de la interfaz y del contenido generado. |
 
 ---
 
