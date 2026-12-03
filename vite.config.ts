@@ -2,9 +2,25 @@ import { defineConfig } from 'vite';
 import react from '@vitejs/plugin-react';
 import tailwindcss from '@tailwindcss/vite';
 
+// Las webs oficiales no admiten peticiones desde otra página (sin CORS): el servidor local hace de intermediario.
+// Solo hacia estos tres sitios: la API pública de la BDNS, el BOE (bases y extractos) y la Xunta (DOG).
+// En Vercel hacen lo mismo los «rewrites» de vercel.json.
+const INTERMEDIARIOS = {
+  '/bdns': { target: 'https://www.infosubvenciones.es', changeOrigin: true, rewrite: (ruta: string) => ruta.replace(/^\/bdns/, '/bdnstrans/api') },
+  '/boe/': { target: 'https://www.boe.es', changeOrigin: true, rewrite: (ruta: string) => ruta.replace(/^\/boe/, '') },
+  '/xunta/': { target: 'https://www.xunta.gal', changeOrigin: true, rewrite: (ruta: string) => ruta.replace(/^\/xunta/, '') },
+};
+
 export default defineConfig({
   plugins: [react(), tailwindcss()],
-  server: { port: 3002, host: '0.0.0.0' },
+  server: {
+    port: 3002,
+    host: '127.0.0.1',
+    proxy: INTERMEDIARIOS,
+  },
+  preview: {
+    proxy: INTERMEDIARIOS,
+  },
   optimizeDeps: {
     exclude: ['pdfjs-dist'],
   },

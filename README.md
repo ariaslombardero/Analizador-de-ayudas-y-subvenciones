@@ -6,21 +6,29 @@
 ![React](https://img.shields.io/badge/React-19-61DAFB?style=for-the-badge&logo=react)
 ![TypeScript](https://img.shields.io/badge/TypeScript-5-3178C6?style=for-the-badge&logo=typescript)
 ![TailwindCSS](https://img.shields.io/badge/TailwindCSS-4-06B6D4?style=for-the-badge&logo=tailwindcss)
-![Gemini AI](https://img.shields.io/badge/google%20gemini-8E75B2?style=for-the-badge&logo=google%20gemini&logoColor=white)
+![Gemini](https://img.shields.io/badge/Google%20Gemini-8E75B2?style=for-the-badge&logo=googlegemini&logoColor=white)
+![Claude](https://img.shields.io/badge/Claude-D97757?style=for-the-badge&logo=anthropic&logoColor=white)
 ![Estado](https://img.shields.io/badge/Estado-Activo-success?style=for-the-badge)
 
-**Herramienta institucional avanzada diseñada para automatizar el análisis de convocatorias de subvenciones, ayudas y fondos públicos utilizando Inteligencia Artificial.**
+**Herramienta institucional para analizar convocatorias de ayudas, subvenciones y fondos públicos con inteligencia artificial: cada dato con su cita literal comprobada en el documento.**
 
 <br/>
 
-<div align="center">
-  <img src="thumbnail1.png" width="49%" alt="Vista previa de la interfaz del Analizador de Subvenciones" />
-  <img src="thumbnail2.png" width="49%" alt="Vista previa del informe generado" />
-</div>
+### [🚀 Abrir la aplicación](https://subvenciones-ia.vercel.app/) · [▶️ Ver el vídeo de presentación](https://drive.google.com/file/d/1V58_sNhd6REesYEco5SZW-76DGLZiCC8/view?usp=sharing)
 
 <br/>
 
-[🚀 Características](#-características) · [🏗️ Arquitectura](#️-arquitectura) · [🌍 Soporte multiidioma](#-soporte-multiidioma) · [⚡ Instalación y puesta en marcha](#-instalación-y-puesta-en-marcha)
+<p align="center">
+<img src="thumbnail2.png" width="49%" alt="Ficha de una convocatoria con la puntuación, la trazabilidad y las citas comprobadas" />
+<img src="thumbnail3.png" width="49%" alt="Resumen para decisión con las cifras clave, el calendario y si la entidad puede pedir la ayuda" />
+</p>
+<p align="center">
+<img src="thumbnail5.png" width="80%" alt="Pantalla partida: la ficha a la izquierda y, a la derecha, el documento original con la cita resaltada; los botones doc. 1 y doc. 2 cambian de documento" />
+</p>
+
+<br/>
+
+[🎯 Qué es](#-qué-es-el-analizador-de-ayudas-y-subvenciones) · [📌 Características](#-características) · [🏗️ Arquitectura](#️-arquitectura) · [⚡ Instalación](#-instalación-y-puesta-en-marcha) · [📖 Perfil de la entidad](#-perfil-de-la-entidad) · [📄 Uso](#-uso)
 
 </div>
 
@@ -32,77 +40,68 @@
 
 ## 🎯 ¿Qué es el Analizador de ayudas y subvenciones?
 
-El **analizador de ayudas y subvenciones** es una aplicación web moderna que transforma convocatorias públicas extensas (PDF, DOCX, TXT) en fichas técnicas estructuradas, evaluando instantáneamente su viabilidad y encaje estratégico.
+El **Analizador de ayudas** y subvenciones es una aplicación web que convierte convocatorias públicas extensas (PDF, Word o texto) en fichas técnicas estructuradas y valora su encaje con la entidad que la usa.
 
-La aplicación está diseñada para agilizar el trabajo diario de análisis de fondos europeos y subvenciones, permitiendo generar resúmenes ejecutivos precisos, extraer los presupuestos, plazos e inversiones mínimas, y puntuar la relevancia de la convocatoria.
+El modelo de IA extrae cada dato con una cita literal del documento, y la aplicación comprueba que la cita está ahí y en qué página. Las cifras, las fechas, los plazos y la puntuación no los decide el modelo: los calcula la aplicación.
 
-**Nota sobre el uso:** Esta aplicación está pensada como un apoyo para facilitar la labor del personal técnico y administrativo, proporcionando un análisis sólido sobre el cual trabajar. Es fundamental destacar que la herramienta no pretende sustituir el criterio técnico, la supervisión ni la capacidad de decisión del personal especializado, sino potenciar su productividad.
+**Nota sobre el uso:** Esta aplicación está pensada como un apoyo para facilitar la labor del personal técnico y administrativo, proporcionando un análisis sólido sobre el cual trabajar. La herramienta no pretende sustituir el criterio técnico, la supervisión ni la capacidad de decisión del personal especializado, sino potenciar su productividad.
 
-> 🏛️ Está previsto que esta aplicación forme parte del conjunto de herramientas tecnológicas de [**MencIA**](https://github.com/ariaslombardero/Landing-MencIA), la estrategia de Inteligencia Artificial de la Diputación de Lugo.
+> 🏛️ Esta aplicación forma parte del conjunto de herramientas tecnológicas de [**MencIA**](https://mencia.deputacionlugo.org/), la estrategia de Inteligencia Artificial de la Diputación de Lugo.
 
 > [!NOTE]
-> **Aviso de privacidad:** Todo el procesamiento de texto puede realizarse a través de la API de Google Gemini o mediante modelos locales. Asegúrese de configurar adecuadamente la herramienta según el nivel de confidencialidad de los documentos. No introduzca información confidencial no anonimizada si utiliza modelos en la nube.
+> **Aviso de privacidad:** Los documentos se envían únicamente al proveedor de IA que elijas (Google Gemini, Anthropic u otro), o se quedan en tu equipo si usas un modelo local. No introduzcas información confidencial no anonimizada si utilizas modelos en la nube.
 
 ---
 
-## 📌  Características
+## 📌 Características
 
-- 📝 **Extracción Inteligente** — Procesa PDF, Word (.docx) y texto plano para extraer automáticamente presupuestos, plazos, beneficiarios y criterios de valoración.
-- 🎯 **Sistema de Scoring** — Calcula un "Score de Encaje" (0-10) basado en la relevancia territorial, elegibilidad institucional y alineación estratégica.
-- 🔍 **Trazabilidad y Modo Auditoría** — Añade marcadores de confianza (✅ Confirmado, ⚠️ Inferido, ❌ No consta) a cada dato extraído. Un interruptor (Toggle) permite alternar entre la verificación profunda (auditoría) y un formato "limpio" para generar documentación final.
-- 🔐 **Privacidad "Bring Your Own Key" (BYOK) y Modelos Locales** — Configuración segura de la API Key de Gemini o uso de modelos alojados localmente (Ollama/vLLM) directamente desde la interfaz, sin necesidad de archivos de configuración externos.
-- 🌍 **Traducción instantánea** — Cambio fluido entre Gallego y Castellano de la interfaz y los análisis en tiempo real mediante *streaming*, con sistema de caché inteligente.
-- 📄 **Exportación Profesional** — Generación de informes en formato Word (DOCX) con saltos de página inteligentes, y formato de impresión optimizado en PDF. El documento se exporta automáticamente sanitizado y libre de indicadores internos, listo para su uso institucional.
-- 🧩 **Integración JSON** — Genera automáticamente bloques JSON estructurados listos para alimentar bases de datos o dashboards. La UI proporciona la **opción de copiar o descargar directamente el JSON**, manteniendo la interfaz principal limpia y enfocada en la lectura.
-- 🗂️ **Historial local** — Guardado automático de los análisis anteriores en el navegador para poder recuperarlos al instante en cualquier momento.
-- 🎨 **Diseño premium UI/UX** — Interfaz institucional limpia, con la paleta de colores oficial de MencIA, elementos dinámicos y diseño totalmente responsivo (desktop y mobile).
+- 📝 **Extracción con citas comprobadas** — Procesa PDF, Word (.docx) y texto, uno o varios documentos a la vez (bases, convocatoria, extracto, ampliaciones de plazo). Cada dato lleva su cita literal y la aplicación comprueba que está en el documento, en qué página y que sus cifras coinciden.
+- 🔢 **Por código BDNS** — Escribe el código y la aplicación trae la ficha oficial de la Base de Datos Nacional de Subvenciones y sus documentos (también las bases del BOE y del DOG). La ficha incluye un **contraste con la BDNS**, independiente del modelo.
+- 🎯 **Puntuación calculada por la aplicación** — La elegibilidad de tu entidad, la cofinanciación y los días que quedan salen de los datos; el modelo solo valora lo que requiere juicio (relevancia territorial, alineación y complejidad).
+- 💶 **Topes según quién solicita** — Ayuda mínima y máxima por tipo de entidad, y la aportación propia calculada para la ayuda máxima.
+- 📅 **Fecha de cierre calculada** — Si el plazo es «un mes desde la publicación», la aplicación calcula el último día según la Ley 39/2015 y avisa de las convocatorias cerradas.
+- 🧾 **Resumen para decisión** — Una versión de página y media para quien decide: cifras clave, calendario, qué se financia, si la entidad puede pedirla, cómo se gana y los riesgos. En PDF y Word.
+- 🔍 **Trazabilidad y visor** — Cada dato lleva su marca (✅ cita comprobada, 🔍 sin verificar, ⚠️ inferido, ❌ no consta). Cada página citada abre el documento con la frase resaltada.
+- 🏛️ **Perfil de la entidad con datos del INE** — Tipo, provincia y población (con los datos oficiales del INE a un clic), territorio, prioridades y capacidad de gestión. Empieza en blanco y sirve para cualquier entidad local.
+- 🔐 **Elige tu IA y trae tu propia clave** — Google Gemini, Claude (Anthropic), servicios compatibles con OpenAI (OpenAI, Mistral, OpenRouter, DeepSeek, Groq) o modelos locales (Ollama, llama.cpp, vLLM). La clave se guarda solo en el navegador y se envía únicamente al proveedor elegido.
+- 💡 **Ideas de proyecto** — Propuestas ajustadas a lo que permite la convocatoria y a los topes del solicitante.
+- 📄 **Menú «Descargar»** — PDF, **PDF con documentos** (la ficha y los originales anexos, con cada cita enlazada a su página), Word, Markdown y JSON, con el diseño de MencIA.
+- 🗂️ **Historial y registro** — Los 20 últimos análisis con sus documentos, y un registro de todas las convocatorias con lo que se decide sobre cada una, plazos de los próximos 30 días, importes y descarga en CSV.
+- 🌍 **Gallego y castellano** — Interfaz y ficha en los dos idiomas; la traducción no toca citas, cifras ni fechas.
 
 ---
 
 ## 🏗️ Arquitectura
 
+La aplicación funciona entera en el navegador: no tiene servidor propio ni base de datos. Los datos se guardan en el navegador de cada usuario.
+
 ```
-analizador-convocatorias/
-├── src/                        # Código fuente principal
-│   ├── App.tsx                 # Componente principal y lógica de la aplicación
+Analizador-de-ayudas-y-subvenciones/
+├── src/
+│   ├── App.tsx                 # Pantalla principal y flujo de la aplicación
 │   ├── main.tsx                # Punto de entrada de React
-│   ├── index.css               # Estilos globales y configuración de Tailwind
-│   ├── lib/                    # Utilidades y funciones auxiliares
-│   │   ├── apiService.ts       # Gestor de comunicaciones con modelos de IA (streaming)
-│   │   ├── docxExporter.ts     # Lógica de generación de documentos Word
-│   │   └── systemPrompt.ts     # Instrucciones completas del sistema para el LLM
-│   └── components/             # Componentes UI
-│       └── ApiConfigModal.tsx  # Configuración de API y modelos locales
-│
-├── public/                     # Recursos estáticos
-├── package.json                # Dependencias y scripts
-├── vite.config.ts              # Configuración del bundler Vite
-└── tsconfig.json               # Configuración de TypeScript
+│   ├── index.css               # Estilos globales (Tailwind)
+│   ├── components/             # Perfil y datos del INE, conectores de IA, visor, registro, descargas
+│   └── lib/
+│       ├── prompt.ts           # Instrucciones del modelo
+│       ├── esquema.ts          # Esquema JSON de la ficha que devuelve el modelo
+│       ├── analisis.ts         # Flujo: documentos → modelo → citas → cálculos
+│       ├── ficha.ts            # Comprobación de citas, cálculos y ficha en Markdown
+│       ├── resumen.ts          # Resumen para decisión
+│       ├── plazo.ts            # Plazos y fecha de cierre (Ley 39/2015)
+│       ├── perfil.ts           # Perfil de la entidad y competencias según la ley
+│       ├── ine.ts              # Consulta a la API pública del INE
+│       ├── bdns.ts             # Consulta a la BDNS y documentos del BOE y del DOG
+│       ├── documentos.ts       # Lectura de PDF (pdfjs), Word (mammoth) y texto
+│       ├── ia/                 # Conectores (Gemini, Claude, compatibles, locales)
+│       └── pdfExporter.ts …    # Exportación a PDF y Word
+├── public/                     # Logotipos e iconos
+├── vercel.json                 # Reenvíos a la BDNS, el BOE y el DOG en Vercel
+├── vite.config.ts              # Configuración de Vite (y los mismos reenvíos en local)
+└── package.json
 ```
 
 **Visión de futuro:** El objetivo estratégico es integrar esta interfaz con nuestro ecosistema local para que llame directamente a modelos de pesos abiertos (como Gemma 4 o la familia ALIA) que tenemos instalados en nuestro servidor, garantizando la máxima privacidad y soberanía sobre los datos procesados sin depender de servicios externos.
-
----
-
-## 🌍 Soporte multiidioma
-
-La aplicación está diseñada para trabajar de forma nativa en los dos idiomas oficiales de la comunidad autónoma de Galicia:
-
-| Idioma | Estado | Uso |
-|--------|--------|-----|
-| 󠁧󠁢󠁥󠁮Gallego | ✅ Completo | Idioma principal de la interfaz por defecto. |
-| Castellano | ✅ Completo | Traducción instantánea de la interfaz y del contenido generado. |
-
----
-
-## 🤖 Desarrollo asistido por IA (Vibe Coding)
-
-Este ecosistema ha sido desarrollado íntegramente mediante **AI-Driven Development**, orquestando modelos avanzados de lenguaje (LLMs) para la arquitectura, lógica y diseño. El flujo de trabajo ha incluido:
-
-1.  **Arquitectura React + Vite:** Diseño de una estructura rápida y escalable en una aplicación de página única (SPA).
-2.  **Ingeniería de Prompts (Prompt Engineering):** Creación de instrucciones complejas para que la IA actúe como un analista experto en fondos europeos y subvenciones, estructurando la salida en formato Markdown de alta legibilidad.
-3.  **UI/UX Premium con Tailwind & Radix UI:** Creación de una interfaz fluida, accesible y alineada con la identidad visual de MencIA.
-4.  **Gestión de estado avanzada:** Implementación de historial persistente en `localStorage` y soporte para *streaming* de respuestas de IA.
 
 ---
 
@@ -111,15 +110,16 @@ Este ecosistema ha sido desarrollado íntegramente mediante **AI-Driven Developm
 | Tecnología | Uso |
 |---|---|
 | **React 19** | Librería de interfaz de usuario |
-| **Vite** | Entorno de desarrollo y bundler ultrarrápido |
-| **TypeScript** | Tipado estático para código robusto |
-| **TailwindCSS 4** | Sistema de diseño utility-first |
-| **Google Gemini API** | Motor de Inteligencia Artificial (`@google/genai`) |
-| **Mammoth** | Extracción de texto desde documentos Word (.docx) |
-| **pdfjs-dist** | Extracción de texto desde documentos PDF |
-| **docx** | Generación de archivos Word estructurados |
-| **Lucide React** | Iconografía moderna y consistente |
-| **Radix UI** | Componentes accesibles sin estilo (Dialogs) |
+| **Vite** | Entorno de desarrollo y bundler |
+| **TypeScript** | Tipado estático |
+| **TailwindCSS 4** | Sistema de diseño |
+| **Gemini y Claude** | Modelos de IA (`@google/genai`, `@anthropic-ai/sdk`), con salida estructurada |
+| **API del INE** | Población, municipios por tamaño y envejecimiento para el perfil |
+| **API de la BDNS** | Ficha oficial y documentos de cada convocatoria |
+| **pdfjs-dist** | Texto de los PDF, para comprobar las citas y para el visor |
+| **Mammoth** | Texto de los documentos Word (.docx) |
+| **jsPDF y docx** | Exportación a PDF y Word |
+| **Lucide React** | Iconos |
 
 ---
 
@@ -128,14 +128,14 @@ Este ecosistema ha sido desarrollado íntegramente mediante **AI-Driven Developm
 ### Prerrequisitos
 - **Node.js** `>= 18.x`
 - **npm** `>= 9.x`
-- **Clave de API de Google Gemini:** Opcional si se usa modelo local, pero recomendada para probar. Se obtiene gratis en [Google AI Studio — API Keys](https://aistudio.google.com/api-keys).
+- **Una clave de IA:** Google Gemini (gratuita con límites en [Google AI Studio](https://aistudio.google.com/api-keys)), Claude ([consola de Anthropic](https://console.anthropic.com/settings/keys)) u otro proveedor. No hace falta con un modelo local.
 
 ### Pasos
 
 1. **Clona el repositorio**
    ```bash
-   git clone <url-del-repositorio>
-   cd analizador-subvenciones
+   git clone https://github.com/ariaslombardero/Analizador-de-ayudas-y-subvenciones.git
+   cd Analizador-de-ayudas-y-subvenciones
    ```
 
 2. **Instala las dependencias**
@@ -148,25 +148,39 @@ Este ecosistema ha sido desarrollado íntegramente mediante **AI-Driven Developm
    npm run dev
    ```
 
-La aplicación estará disponible en **[http://localhost:3000](http://localhost:3000)** (o el puerto que indique Vite). La primera vez que accedas, una ventana modal solicitará tu clave de API de Gemini o configuración local, guardándola de forma segura en el almacenamiento de tu navegador.
+La aplicación estará disponible en **[http://localhost:3002](http://localhost:3002)**. Pulsa la llave de la cabecera para elegir el proveedor de IA y poner tu clave.
+
+### Despliegue en Vercel
+
+El repositorio se despliega tal cual en Vercel (Vite, `npm run build`, carpeta `dist`). La BDNS, el BOE y el DOG no admiten peticiones desde otra web, así que `vercel.json` las reenvía desde el propio dominio de la aplicación; en local lo hace `vite.config.ts`.
+
+Para usar un **modelo local** (Ollama) desde la versión publicada, arranca Ollama con `OLLAMA_ORIGINS` igual a la dirección de la aplicación, y permite en el navegador el acceso a la red local si lo pide.
 
 ---
 
-## 📖 Personalización del criterio de análisis
+## 📖 Perfil de la entidad
 
-La aplicación está configurada por defecto para realizar el análisis de subvenciones con el enfoque de la **Diputación Provincial de Lugo**. Si deseas adaptar esta herramienta a las necesidades de otra institución, empresa o entidad, el elemento clave a modificar es la constante `SYSTEM_INSTRUCTION` situada en el archivo `src/lib/systemPrompt.ts`.
+El análisis no está atado a ninguna entidad. En la cabecera, **«Perfil»** abre la ficha de tu entidad, en tres pasos:
 
-### Cómo afinar el análisis para tu entidad
+1. **Quiénes sois** — Tipo de entidad, provincia, nombre y población. El botón del INE trae la población oficial de tu municipio, de varios municipios o de la provincia. Con estos datos la aplicación calcula si puedes pedir cada ayuda directamente, en agrupación o solo de forma indirecta.
+2. **Vuestro territorio** (opcional) — Lo que no está en las estadísticas: economía y empleo, retos del territorio, y planes y proyectos en cartera.
+3. **Qué buscáis** (opcional) — Prioridades por ámbitos, en qué soléis pedir fondos y capacidad de gestión. Las competencias según la ley se añaden solas según el tipo de entidad.
 
-Para conseguir que la IA pondere las convocatorias según tus intereses, puedes modificar el prompt o apoyarte en herramientas como **NotebookLM**:
-
-1. Sube tu plan estratégico o manual de operaciones a NotebookLM.
-2. Pídele a la IA que extraiga las directrices y prioridades de tu entidad (por ejemplo: digitalización, reto demográfico, transición verde).
-3. Adapta el `systemPrompt.ts` para que el sistema de *scoring* beneficie específicamente esos ejes.
+El perfil empieza en blanco, se guarda en el navegador y se puede **exportar e importar** en un archivo.
 
 ---
 
 ## 📄 Uso
+
+### Por código BDNS
+
+En «Convocatoria a analizar», escribe el código BDNS (por ejemplo, `917873`) y pulsa «Consultar». La aplicación trae la ficha oficial de la BDNS (presupuesto, plazo, estado, beneficiarios, fondos y enlaces) y propone sus documentos para analizarlos. También se puede abrir directamente con `?bdns=917873` al final de la dirección.
+
+Al analizar, la ficha incluye un apartado **«Contraste con la BDNS»**: el presupuesto y la fecha de cierre que extrajo el modelo frente a los oficiales, y el estado de la convocatoria. Los datos de la BDNS no se envían al modelo, para que el contraste sea independiente.
+
+### Con documentos
+
+Arrastra hasta seis documentos (PDF, Word o texto) o pega el texto de la convocatoria, y pulsa «Analizar convocatoria». Con Gemini y Claude la ficha se va rellenando mientras el modelo lee.
 
 Este proyecto ha sido concebido para uso demostrativo, educativo y como prueba de concepto (PoC) del potencial transformador que tienen las tecnologías generativas en la creación de software avanzado para entidades públicas.
 

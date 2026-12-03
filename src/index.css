@@ -1,4 +1,9 @@
 @import "tailwindcss";
+/* Tailwind solo busca clases en el código. Si mirase en public/ o pruebas/, al borrar un logo o un PDF de prueba
+   el servidor de desarrollo daría un error «ENOENT» hasta reiniciarlo. */
+@source not "../public";
+@source not "../pruebas";
+@source not "../docs";
 
 /* ── Base ──────────────────────────────────────────────────────────────────── */
 * { box-sizing: border-box; }
@@ -104,3 +109,25 @@ body {
   }
 }
 
+
+/* Ficha en construcción: cada dato entra con un pequeño fundido */
+@keyframes aparecer {
+  from { opacity: 0; transform: translateY(2px); }
+  to { opacity: 1; transform: none; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .animate-pulse, .animate-spin { animation: none !important; }
+}
+
+/* Dato al que se ha saltado desde el resumen de trazabilidad */
+.dato-marca.dato-resaltado {
+  background: #fde68a;
+  box-shadow: 0 0 0 3px #fbbf24;
+}
+
+/* Dato actual de la barra de navegación: su línea queda marcada hasta pasar a otro o cerrar la barra */
+.dato-actual {
+  background: #fef9c3;
+  box-shadow: -10px 0 0 #fef9c3, -14px 0 0 #b8102a;
+  border-radius: 2px;
+}

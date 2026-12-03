@@ -1,0 +1,8 @@
+{
+  "$schema": "https://openapi.vercel.sh/vercel.json",
+  "rewrites": [
+    { "source": "/bdns/:ruta*", "destination": "https://www.infosubvenciones.es/bdnstrans/api/:ruta*" },
+    { "source": "/boe/:ruta*", "destination": "https://www.boe.es/:ruta*" },
+    { "source": "/xunta/:ruta*", "destination": "https://www.xunta.gal/:ruta*" }
+  ]
+}

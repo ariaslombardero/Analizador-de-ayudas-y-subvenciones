@@ -4,3 +4,18 @@ dist/
 .env.local
 *.local
 .DS_Store
+
+# Convocatorias de prueba descargadas de la BDNS
+pruebas/convocatorias/
+pruebas/salida/
+
+# Solo en local (no se suben a GitHub): pruebas, banco de pruebas, documentación interna y archivos del usuario
+.claude/
+docs/
+banco/
+scripts/
+src/banco/
+src/**/*.test.ts
+vitest.banco.config.ts
+Exportaciones/
+perfil_*.json
