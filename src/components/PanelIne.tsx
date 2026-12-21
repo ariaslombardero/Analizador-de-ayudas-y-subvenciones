@@ -35,11 +35,15 @@ export function PanelIne({ lang, tipo, ambito, poblacionActual, hoy, onAceptar, 
   const [filtro, setFiltro] = useState('');
   const [cargando, setCargando] = useState<string | null>(null);
   const [error, setError] = useState<string | null>(null);
+  /** Sube con «Reintentar»: vuelve a pedir lo que no llegó (provincias o municipios). */
+  const [intento, setIntento] = useState(0);
   const [resultado, setResultado] = useState<IndicadoresIne | null>(null);
   const [usarPoblacion, setUsarPoblacion] = useState(true);
 
   // Provincias del INE; se propone la que aparezca en «Provincia y comunidad»
   useEffect(() => {
+    if (provincias) return;
+    setError(null);
     setCargando(tx(lang, 'Cargando provincias…', 'Cargando provincias…'));
     provinciasIne()
       .then((ps) => {
@@ -50,7 +54,7 @@ export function PanelIne({ lang, tipo, ambito, poblacionActual, hoy, onAceptar, 
       })
       .catch((e) => setError(e instanceof Error ? e.message : String(e)))
       .finally(() => setCargando(null));
-  }, []); // eslint-disable-line react-hooks/exhaustive-deps
+  }, [intento]); // eslint-disable-line react-hooks/exhaustive-deps
 
   // Municipios de la provincia elegida, para elegir uno o varios
   useEffect(() => {
@@ -58,12 +62,13 @@ export function PanelIne({ lang, tipo, ambito, poblacionActual, hoy, onAceptar, 
     setElegidos(new Set());
     setResultado(null);
     if (!provincia || modo !== 'municipios') return;
+    setError(null);
     setCargando(tx(lang, 'Cargando municipios…', 'Cargando concellos…'));
     poblacionProvincia(provincia, 1)
       .then((r) => setMunicipios(r.municipios))
       .catch((e) => setError(e instanceof Error ? e.message : String(e)))
       .finally(() => setCargando(null));
-  }, [provincia, modo]); // eslint-disable-line react-hooks/exhaustive-deps
+  }, [provincia, modo, intento]); // eslint-disable-line react-hooks/exhaustive-deps
 
   const visibles = useMemo(() => (municipios ?? []).filter((m) => !filtro || sinTildes(m.nombre).includes(sinTildes(filtro))), [municipios, filtro]);
   const puedeConsultar = !!provincia && (modo === 'provincia' || elegidos.size > 0) && !cargando;
@@ -191,7 +196,16 @@ export function PanelIne({ lang, tipo, ambito, poblacionActual, hoy, onAceptar, 
         </button>
         {cargando && <span className="text-xs text-slate-500">{cargando}</span>}
       </div>
-      {error && <p className="text-xs text-red-700">{error}</p>}
+      {error && (
+        <p className="text-xs text-red-700">
+          {error}{' '}
+          {(!provincias || (modo === 'municipios' && !municipios)) && !cargando && (
+            <button onClick={() => setIntento((x) => x + 1)} className="font-semibold underline cursor-pointer">
+              {tx(lang, 'Reintentar', 'Tentar de novo')}
+            </button>
+          )}
+        </p>
+      )}
 
       {resultado && (
         <div className="bg-white border border-slate-200 rounded-lg p-3 space-y-2">

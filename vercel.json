@@ -3,6 +3,7 @@
   "rewrites": [
     { "source": "/bdns/:ruta*", "destination": "https://www.infosubvenciones.es/bdnstrans/api/:ruta*" },
     { "source": "/boe/:ruta*", "destination": "https://www.boe.es/:ruta*" },
+    { "source": "/ine/:ruta*", "destination": "https://servicios.ine.es/wstempus/js/ES/:ruta*" },
     { "source": "/xunta/:ruta*", "destination": "https://www.xunta.gal/:ruta*" }
   ]
 }

@@ -1086,18 +1086,19 @@ export default function App() {
       <header className="bg-white border-b border-slate-200 sticky top-0 z-30">
         {/* En una fila solo desde 1024 px: por debajo, el título y los botones no caben juntos y se montaban */}
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-3 lg:h-20 flex flex-col lg:flex-row items-center justify-between gap-3 lg:gap-6">
-          <div className="flex items-center justify-between w-full lg:w-auto min-w-0 gap-2 sm:gap-6">
-            <div className="flex items-center gap-1 sm:gap-6 overflow-hidden flex-1 min-w-0">
-              <div className="h-6 sm:h-11 flex items-center justify-center overflow-hidden shrink-0">
+          {/* En el móvil y la tableta el título va en su propia línea, debajo del logotipo y los botones: al lado no cabe */}
+          <div className="flex flex-wrap lg:flex-nowrap items-center justify-between w-full lg:w-auto min-w-0 gap-x-1 gap-y-2 lg:gap-6">
+            <div className="contents lg:flex lg:items-center lg:gap-6 lg:flex-1 lg:min-w-0">
+              <div className="h-5 min-[400px]:h-6 sm:h-11 flex items-center justify-center overflow-hidden shrink-0">
                 <img src="/images/mencia-rojo.svg" alt="MencIA — Estratexia de Intelixencia Artificial da Deputación de Lugo" className="h-full w-auto object-contain" />
               </div>
-              <div className="border-l border-slate-200 pl-1 sm:pl-6 overflow-hidden min-w-0">
-                <h1 className="font-bold text-[10px] xs:text-[11px] sm:text-lg leading-tight text-slate-900 sm:truncate">{t.title}</h1>
-                <p className="text-[7px] xs:text-[8px] sm:text-xs text-slate-500 font-medium truncate">{t.subtitle}</p>
+              <div className="order-last lg:order-none w-full lg:w-auto lg:border-l lg:border-slate-200 lg:pl-6 min-w-0">
+                <h1 className="font-bold text-base sm:text-lg lg:text-sm xl:text-lg leading-tight text-slate-900">{t.title}</h1>
+                <p className="hidden sm:block text-xs text-slate-500 font-medium truncate">{t.subtitle}</p>
               </div>
             </div>
 
-            <div className="flex items-center gap-1 shrink-0">
+            <div className="flex items-center min-[400px]:gap-1 shrink-0">
               <button
                 onClick={() => setShowApiConfig(true)}
                 // Conectada: solo la llave y el punto verde; el proveedor y el modelo se ven al abrir el panel

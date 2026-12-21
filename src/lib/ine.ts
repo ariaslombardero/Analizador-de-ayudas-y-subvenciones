@@ -1,5 +1,6 @@
 // Datos oficiales del INE para el perfil de la entidad. La API del INE es pública, no pide clave y admite peticiones
-// desde una página web (CORS abierto): se consulta directamente desde el navegador, sin intermediario ni modelo.
+// desde una página web (CORS abierto): se consulta directamente desde el navegador, sin modelo. Si la red o una
+// extensión del equipo cortan esa conexión, se repite por la propia web de la aplicación (/ine/, ver vercel.json).
 // Las cifras las trae el código tal cual; nada de esto pasa por la IA.
 //
 // Tablas usadas:
@@ -9,6 +10,10 @@
 //   (1489) y tasa de dependencia (1490).
 
 const API = 'https://servicios.ine.es/wstempus/js/ES';
+/** Primero el INE directamente; si no se puede, a través de la propia web. */
+const VIAS = [API, '/ine'];
+const ESPERA_MS = [10_000, 25_000];
+let viaBuena = 0;
 const SEXO_TOTAL = '18:451';
 export const urlTablaIne = (id: number) => `https://www.ine.es/jaxiT3/Tabla.htm?t=${id}`;
 
@@ -46,14 +51,25 @@ export interface IndicadoresIne {
 }
 
 async function pedir<T>(ruta: string): Promise<T> {
-  let r: Response;
-  try {
-    r = await fetch(`${API}${ruta}`);
-  } catch {
-    throw new Error('No se puede conectar con el INE. Comprueba la conexión a internet.');
+  let estado = 0;
+  // Se empieza por la vía que funcionó la última vez, para no esperar en cada consulta a una conexión cortada
+  for (const via of viaBuena === 0 ? [0, 1] : [1, 0]) {
+    try {
+      const r = await fetch(`${VIAS[via]}${ruta}`, { signal: AbortSignal.timeout(ESPERA_MS[via]) });
+      if (!r.ok) {
+        estado = r.status;
+        continue;
+      }
+      // Un cortafuegos puede contestar con su propia página de aviso: si no es JSON, tampoco vale
+      const datos = (await r.json()) as T;
+      viaBuena = via;
+      return datos;
+    } catch {
+      // Conexión cortada, sin respuesta a tiempo o respuesta que no es JSON: se prueba la otra vía
+    }
   }
-  if (!r.ok) throw new Error(`El INE respondió con un error (${r.status}). Prueba en unos minutos.`);
-  return r.json();
+  if (estado) throw new Error(`El INE respondió con un error (${estado}). Prueba en unos minutos.`);
+  throw new Error('No se puede conectar con el INE. Puede que la red de este equipo lo bloquee: prueba en unos minutos o escribe la población a mano.');
 }
 
 /** Las provincias (sin el total nacional), por orden alfabético. */
@@ -71,6 +87,8 @@ async function tablaPoblacion(provincia: string): Promise<number> {
   tablasPoblacion ??= pedir<any[]>('/TABLAS_OPERACION/22').then(
     (t) => new Map(t.filter((x) => x.Codigo === 'PROV-MUN').map((x) => [String(x.Nombre).split(':')[0].trim(), Number(x.Id)]))
   );
+  // Si falla, no se guarda el fallo: la siguiente consulta lo vuelve a intentar
+  tablasPoblacion.catch(() => (tablasPoblacion = null));
   const id = (await tablasPoblacion).get(provincia);
   if (!id) throw new Error(`El INE no tiene la tabla de población por municipios de «${provincia}».`);
   return id;
