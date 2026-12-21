@@ -1,0 +1,6 @@
+/* Colores de la marca: clases text-marca, bg-marca, border-marca-oscuro, bg-marca-suave… */
+@theme static {
+  --color-marca: #1d4ed8;
+  --color-marca-oscuro: #1e40af;
+  --color-marca-suave: #eff6ff;
+}

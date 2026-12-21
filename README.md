@@ -10,14 +10,17 @@
 ![Claude](https://img.shields.io/badge/Claude-D97757?style=for-the-badge&logo=anthropic&logoColor=white)
 ![Estado](https://img.shields.io/badge/Estado-Activo-success?style=for-the-badge)
 
-**Herramienta institucional para analizar convocatorias de ayudas, subvenciones y fondos públicos con inteligencia artificial: cada dato con su cita literal comprobada en el documento.**
+**Herramienta para analizar convocatorias de ayudas, subvenciones y fondos públicos con inteligencia artificial: cada dato con su cita literal comprobada en el documento.**
 
 <br/>
 
-### [🚀 Abrir la aplicación](https://subvenciones-ia.vercel.app/) · [▶️ Ver el vídeo de presentación](https://drive.google.com/file/d/1V58_sNhd6REesYEco5SZW-76DGLZiCC8/view?usp=sharing)
+### [🚀 Abrir la aplicación](https://subvenciones-ia.vercel.app/) · [▶️ Ver el vídeo de presentación](https://vimeo.com/1257077525)
 
 <br/>
 
+<p align="center">
+<a href="https://vimeo.com/1257077525"><img src="demo.webp" width="98%" alt="Demostración: la ficha se completa mientras se leen los documentos y, al pulsar una cita, se abre el original con el fragmento resaltado" /></a>
+</p>
 <p align="center">
 <img src="thumbnail2.png" width="49%" alt="Ficha de una convocatoria con la puntuación, la trazabilidad y las citas comprobadas" />
 <img src="thumbnail3.png" width="49%" alt="Resumen para decisión con las cifras clave, el calendario y si la entidad puede pedir la ayuda" />
@@ -46,7 +49,7 @@ El modelo de IA extrae cada dato con una cita literal del documento, y la aplica
 
 **Nota sobre el uso:** Esta aplicación está pensada como un apoyo para facilitar la labor del personal técnico y administrativo, proporcionando un análisis sólido sobre el cual trabajar. La herramienta no pretende sustituir el criterio técnico, la supervisión ni la capacidad de decisión del personal especializado, sino potenciar su productividad.
 
-> 🏛️ Esta aplicación forma parte del conjunto de herramientas tecnológicas de [**MencIA**](https://mencia.deputacionlugo.org/), la estrategia de Inteligencia Artificial de la Diputación de Lugo.
+> 🏛️ **Versión para la Administración.** Esta es la versión personal y pública. Existe una adaptación para [**MencIA**](https://mencia.deputacionlugo.org/), la estrategia de IA de la Diputación de Lugo, que se mantiene por separado. Esta demo no es un servicio oficial de la entidad.
 
 > [!NOTE]
 > **Aviso de privacidad:** Los documentos se envían únicamente al proveedor de IA que elijas (Google Gemini, Anthropic u otro), o se quedan en tu equipo si usas un modelo local. No introduzcas información confidencial no anonimizada si utilizas modelos en la nube.
@@ -65,7 +68,7 @@ El modelo de IA extrae cada dato con una cita literal del documento, y la aplica
 - 🏛️ **Perfil de la entidad con datos del INE** — Tipo, provincia y población (con los datos oficiales del INE a un clic), territorio, prioridades y capacidad de gestión. Empieza en blanco y sirve para cualquier entidad local.
 - 🔐 **Elige tu IA y trae tu propia clave** — Google Gemini, Claude (Anthropic), servicios compatibles con OpenAI (OpenAI, Mistral, OpenRouter, DeepSeek, Groq) o modelos locales (Ollama, llama.cpp, vLLM). La clave se guarda solo en el navegador y se envía únicamente al proveedor elegido.
 - 💡 **Ideas de proyecto** — Propuestas ajustadas a lo que permite la convocatoria y a los topes del solicitante.
-- 📄 **Menú «Descargar»** — PDF, **PDF con documentos** (la ficha y los originales anexos, con cada cita enlazada a su página), Word, Markdown y JSON, con el diseño de MencIA.
+- 📄 **Menú «Descargar»** — PDF, **PDF con documentos** (la ficha y los originales anexos, con cada cita enlazada a su página), Word, Markdown y JSON.
 - 🗂️ **Historial y registro** — Los 20 últimos análisis con sus documentos, y un registro de todas las convocatorias con lo que se decide sobre cada una, plazos de los próximos 30 días, importes y descarga en CSV.
 - 🌍 **Gallego y castellano** — Interfaz y ficha en los dos idiomas; la traducción no toca citas, cifras ni fechas.
 
@@ -81,6 +84,7 @@ Analizador-de-ayudas-y-subvenciones/
 │   ├── App.tsx                 # Pantalla principal y flujo de la aplicación
 │   ├── main.tsx                # Punto de entrada de React
 │   ├── index.css               # Estilos globales (Tailwind)
+│   ├── marca/                  # Logotipo, colores, pie y textos de identidad
 │   ├── components/             # Perfil y datos del INE, conectores de IA, visor, registro, descargas
 │   └── lib/
 │       ├── prompt.ts           # Instrucciones del modelo
@@ -101,7 +105,7 @@ Analizador-de-ayudas-y-subvenciones/
 └── package.json
 ```
 
-**Visión de futuro:** El objetivo estratégico es integrar esta interfaz con nuestro ecosistema local para que llame directamente a modelos de pesos abiertos (como Gemma 4 o la familia ALIA) que tenemos instalados en nuestro servidor, garantizando la máxima privacidad y soberanía sobre los datos procesados sin depender de servicios externos.
+**Tu marca:** El logotipo, los colores, los textos de identidad y el pie están en `src/marca/`; el icono y el título, en `index.html`. Con cambiar esa carpeta la aplicación queda adaptada a otra entidad, también en los PDF y Word que genera. Los proveedores de IA externos están en archivos aparte (`src/lib/ia/externos.ts`, `conectoresExternos.ts` y `components/ia/PanelesExternos.tsx`), para poder ofrecer una versión solo con modelos locales.
 
 ---
 

@@ -58,11 +58,11 @@ export function TarjetaBdns({ bdns, hoy, lang, seleccion, yaAnadidos, anadiendo,
           <div className="flex items-center gap-x-3 gap-y-1 flex-wrap text-xs mb-1">
             <span className="font-bold text-slate-500">BDNS {bdns.codigo}</span>
             <span className={`border px-2 py-0.5 rounded-full font-semibold ${colorEstado}`}>{nombreEstado}</span>
-            <a href={urlFichaBdns(bdns.codigo)} target="_blank" rel="noreferrer" className="inline-flex items-center gap-1 text-[#b8102a] hover:underline">
+            <a href={urlFichaBdns(bdns.codigo)} target="_blank" rel="noreferrer" className="inline-flex items-center gap-1 text-marca-oscuro hover:underline">
               {tx(lang, 'Ver en la BDNS', 'Ver na BDNS')} <ExternalLink className="w-3 h-3" />
             </a>
             {bdns.idInterno ? (
-              <button onClick={onVerFichaPdf} disabled={abriendoFicha} className="inline-flex items-center gap-1 text-[#b8102a] hover:underline cursor-pointer disabled:opacity-60">
+              <button onClick={onVerFichaPdf} disabled={abriendoFicha} className="inline-flex items-center gap-1 text-marca-oscuro hover:underline cursor-pointer disabled:opacity-60">
                 {abriendoFicha ? <Loader2 className="w-3 h-3 animate-spin" /> : <FileText className="w-3 h-3" />}
                 {tx(lang, 'Ficha PDF de la BDNS', 'Ficha PDF da BDNS')}
               </button>
@@ -108,7 +108,7 @@ export function TarjetaBdns({ bdns, hoy, lang, seleccion, yaAnadidos, anadiendo,
             <dt className="text-slate-500">{tx(lang, 'Sede electrónica', 'Sede electrónica')}</dt>
             <dd className="text-slate-800">
               {sedeTexto && <span>{sedeTexto} </span>}
-              <a href={sedeUrl} target="_blank" rel="noreferrer" className="inline-flex items-center gap-1 text-[#b8102a] hover:underline break-all">
+              <a href={sedeUrl} target="_blank" rel="noreferrer" className="inline-flex items-center gap-1 text-marca-oscuro hover:underline break-all">
                 {sedeUrl.replace(/^https?:\/\//, '')} <ExternalLink className="w-3 h-3 shrink-0" />
               </a>
             </dd>
@@ -149,7 +149,7 @@ export function TarjetaBdns({ bdns, hoy, lang, seleccion, yaAnadidos, anadiendo,
                             else s.delete(d.clave);
                             onSeleccion(s);
                           }}
-                          className="mt-0.5 accent-[#da291c]"
+                          className="mt-0.5 accent-marca"
                         />
                         <FileText className="w-3.5 h-3.5 mt-0.5 shrink-0 text-slate-400" />
                         <span className="min-w-0">
@@ -163,7 +163,7 @@ export function TarjetaBdns({ bdns, hoy, lang, seleccion, yaAnadidos, anadiendo,
                         </span>
                       </label>
                       {d.enlace && (
-                        <a href={d.enlace} target="_blank" rel="noreferrer" className="shrink-0 p-0.5 text-slate-400 hover:text-[#b8102a]" title={tx(lang, 'Abrir en su web', 'Abrir na súa web')} aria-label={tx(lang, 'Abrir en su web', 'Abrir na súa web')}>
+                        <a href={d.enlace} target="_blank" rel="noreferrer" className="shrink-0 p-0.5 text-slate-400 hover:text-marca-oscuro" title={tx(lang, 'Abrir en su web', 'Abrir na súa web')} aria-label={tx(lang, 'Abrir en su web', 'Abrir na súa web')}>
                           <ExternalLink className="w-3.5 h-3.5" />
                         </a>
                       )}

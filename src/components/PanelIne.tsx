@@ -87,7 +87,7 @@ export function PanelIne({ lang, tipo, ambito, poblacionActual, hoy, onAceptar, 
     }
   };
 
-  const campo = 'w-full px-3 py-2 text-sm border border-slate-200 rounded-lg focus:outline-none focus:ring-2 focus:ring-[#da291c]/30 focus:border-[#da291c] bg-white';
+  const campo = 'w-full px-3 py-2 text-sm border border-slate-200 rounded-lg focus:outline-none focus:ring-2 focus:ring-marca/30 focus:border-marca bg-white';
 
   return (
     <div className="border border-blue-200 bg-blue-50/50 rounded-xl p-4 space-y-3">
@@ -164,7 +164,7 @@ export function PanelIne({ lang, tipo, ambito, poblacionActual, hoy, onAceptar, 
               <label key={m.nombre} className="flex items-center gap-2 text-xs text-slate-700 py-0.5 cursor-pointer">
                 <input
                   type="checkbox"
-                  className="accent-[#da291c]"
+                  className="accent-marca"
                   checked={elegidos.has(m.nombre)}
                   onChange={(e) => {
                     const s = new Set(elegidos);
@@ -220,7 +220,7 @@ export function PanelIne({ lang, tipo, ambito, poblacionActual, hoy, onAceptar, 
             {resultado.fuentes.map((f, i) => (
               <span key={f.url}>
                 {i > 0 && ' · '}
-                <a href={f.url} target="_blank" rel="noreferrer" className="inline-flex items-center gap-0.5 text-[#b8102a] hover:underline">
+                <a href={f.url} target="_blank" rel="noreferrer" className="inline-flex items-center gap-0.5 text-marca-oscuro hover:underline">
                   {f.nombre} <ExternalLink className="w-3 h-3" />
                 </a>
               </span>
@@ -228,7 +228,7 @@ export function PanelIne({ lang, tipo, ambito, poblacionActual, hoy, onAceptar, 
           </p>
           {resultado.poblacion && (
             <label className="flex items-center gap-2 text-xs text-slate-700 cursor-pointer">
-              <input type="checkbox" className="accent-[#da291c]" checked={usarPoblacion} onChange={(e) => setUsarPoblacion(e.target.checked)} />
+              <input type="checkbox" className="accent-marca" checked={usarPoblacion} onChange={(e) => setUsarPoblacion(e.target.checked)} />
               {tx(
                 lang,
                 `Poner ${resultado.poblacion.valor.toLocaleString('es-ES')} como población del perfil (ahora: ${poblacionActual != null ? poblacionActual.toLocaleString('es-ES') : 'sin dato'})`,

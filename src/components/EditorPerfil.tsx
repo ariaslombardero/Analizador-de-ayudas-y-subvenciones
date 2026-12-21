@@ -25,7 +25,7 @@ import { PROVINCIAS, ambitoDe, mismaProvincia, provinciaDe } from '../lib/provin
 type Idioma = 'castellano' | 'gallego';
 const tx = (lang: Idioma, es: string, gl: string) => (lang === 'gallego' ? gl : es);
 
-const campo = 'w-full px-3 py-2 text-sm border border-slate-200 rounded-lg focus:outline-none focus:ring-2 focus:ring-[#da291c]/30 focus:border-[#da291c] bg-white placeholder:text-slate-400';
+const campo = 'w-full px-3 py-2 text-sm border border-slate-200 rounded-lg focus:outline-none focus:ring-2 focus:ring-marca/30 focus:border-marca bg-white placeholder:text-slate-400';
 const etiqueta = 'block text-xs font-semibold text-slate-600 mb-1';
 
 /** Cabecera de bloque: número, título, para qué sirve y una línea de explicación. */
@@ -34,7 +34,7 @@ function Bloque({ n, titulo, uso, usoColor, children, explicacion }: { n: number
     <section className="space-y-3">
       <div>
         <div className="flex flex-wrap items-center gap-2">
-          <span className="w-6 h-6 rounded-full bg-[#da291c] text-white text-xs font-bold flex items-center justify-center">{n}</span>
+          <span className="w-6 h-6 rounded-full bg-marca text-white text-xs font-bold flex items-center justify-center">{n}</span>
           <h3 className="font-bold text-slate-900 text-sm">{titulo}</h3>
           <span className={`text-[11px] font-semibold px-2 py-0.5 rounded-full ${usoColor}`}>{uso}</span>
         </div>
@@ -99,7 +99,7 @@ export function EditorPerfil({ perfil, lang, onGuardar, onCerrar }: { perfil: Pe
     <div className="fixed inset-0 z-50 bg-slate-900/40 flex justify-center overflow-y-auto p-3 sm:p-6" onClick={onCerrar}>
       <div className="bg-white rounded-2xl shadow-2xl w-full max-w-3xl h-fit" onClick={(e) => e.stopPropagation()} role="dialog" aria-label={tx(lang, 'Perfil de la entidad', 'Perfil da entidade')}>
         <div className="flex items-center gap-3 px-5 py-4 border-b border-slate-200">
-          <Building2 className="w-5 h-5 text-[#da291c]" />
+          <Building2 className="w-5 h-5 text-marca" />
           <div className="flex-1">
             <h2 className="font-bold text-slate-900">{tx(lang, 'Perfil de la entidad', 'Perfil da entidade')}</h2>
             <p className="text-xs text-slate-500">
@@ -121,7 +121,7 @@ export function EditorPerfil({ perfil, lang, onGuardar, onCerrar }: { perfil: Pe
             n={1}
             titulo={tx(lang, 'Quiénes sois', 'Quen sodes')}
             uso={tx(lang, 'Decide si podéis pedir cada ayuda', 'Decide se podedes pedir cada axuda')}
-            usoColor="bg-red-50 text-[#b8102a]"
+            usoColor="bg-marca-suave text-marca-oscuro"
             explicacion={tx(lang, 'Elige el tipo y la provincia; después, el botón del INE rellena la población (y el nombre, si está vacío).', 'Escolle o tipo e a provincia; despois, o botón do INE enche a poboación (e o nome, se está baleiro).')}
           >
             <div className="grid sm:grid-cols-2 gap-3">

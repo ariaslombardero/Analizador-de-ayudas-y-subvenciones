@@ -1,10 +1,11 @@
-// Marca común del Word y el PDF: colores de MencIA, logotipo y textos de la banda y el pie.
+// Marca común del Word y el PDF: colores, logotipo y textos de la banda y el pie. La identidad está en src/marca.
+import { MARCA } from '../marca';
 
-export const ROJO_OSCURO = '820F21'; // rojo oscuro de MencIA
-export const ROJO = 'B8102A'; // rojo de MencIA
+export const ACENTO_OSCURO = MARCA.documento.oscuro;
+export const ACENTO = MARCA.documento.acento;
+export const ACENTO_SUAVE = MARCA.documento.suave; // texto secundario sobre la banda de color
 export const OSCURO = '0F172A';
 export const GRIS = '64748B';
-export const ROSA_SUAVE = 'F5CDD2'; // texto secundario sobre la banda roja
 
 export interface Logo {
   bytes: Uint8Array;
@@ -13,11 +14,11 @@ export interface Logo {
 }
 
 /** Logotipo de la cabecera: el SVG de /public convertido a PNG con el canvas del navegador. Fuera del navegador, null. */
-export async function logoMencia(ancho = 1400): Promise<Logo | null> {
+export async function cargarLogo(ancho = 1400): Promise<Logo | null> {
   try {
     if (typeof Image === 'undefined' || typeof document === 'undefined') return null;
     const img = new Image();
-    img.src = '/images/mencia-rojo.svg';
+    img.src = MARCA.logo;
     await img.decode();
     const proporcion = img.naturalHeight / img.naturalWidth;
     const lienzo = document.createElement('canvas');
@@ -28,7 +29,7 @@ export async function logoMencia(ancho = 1400): Promise<Logo | null> {
     if (!blob) return null;
     return { bytes: new Uint8Array(await blob.arrayBuffer()), proporcion };
   } catch {
-    // Sin logotipo el documento sale igual, con «MencIA» escrito
+    // Sin logotipo el documento sale igual, con el nombre de la marca escrito
     return null;
   }
 }
@@ -44,6 +45,6 @@ export const textosDocumento = (idioma: IdiomaDoc | undefined, titulo?: string, 
     titulo: titulo?.trim() || (gl ? 'Análise de convocatoria' : 'Análisis de convocatoria'),
     aplicacion: gl ? 'ANALIZADOR DE AXUDAS E SUBVENCIÓNS' : 'ANALIZADOR DE AYUDAS Y SUBVENCIONES',
     pieBanda: `${subtitulo ?? (gl ? 'Ficha técnica, avaliación de encaixe e ideas de proxecto' : 'Ficha técnica, evaluación de encaje e ideas de proyecto')}  ·  ${fecha}`,
-    piePagina: gl ? 'Analizador de axudas e subvencións · MencIA · Páxina' : 'Analizador de ayudas y subvenciones · MencIA · Página',
+    piePagina: gl ? `Analizador de axudas e subvencións · ${MARCA.nombre} · Páxina` : `Analizador de ayudas y subvenciones · ${MARCA.nombre} · Página`,
   };
 };

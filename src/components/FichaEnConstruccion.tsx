@@ -69,7 +69,7 @@ export function FichaEnConstruccion({ texto, segundos, lang, explicacion }: { te
   return (
     <div className="bg-white rounded-xl shadow-sm border border-slate-200 overflow-hidden" role="status" aria-live="polite">
       <div className="p-5 border-b border-slate-100 flex items-center gap-3">
-        <Loader2 className="w-5 h-5 text-[#da291c] animate-spin shrink-0" />
+        <Loader2 className="w-5 h-5 text-marca animate-spin shrink-0" />
         <div className="flex-1 min-w-0">
           <p className="text-sm font-semibold text-slate-700">
             {escribiendo ? tx(lang, 'Construyendo la ficha…', 'Construíndo a ficha…') : tx(lang, 'Leyendo la convocatoria…', 'Lendo a convocatoria…')}{' '}
@@ -86,13 +86,13 @@ export function FichaEnConstruccion({ texto, segundos, lang, explicacion }: { te
         </span>
       </div>
       <div className="h-1 bg-slate-100">
-        <div className="h-1 bg-[#da291c] transition-all duration-500" style={{ width: `${(llegados / FILAS.length) * 100}%` }} />
+        <div className="h-1 bg-marca transition-all duration-500" style={{ width: `${(llegados / FILAS.length) * 100}%` }} />
       </div>
       <ul className="divide-y divide-slate-50">
         {FILAS.map((r, i) => {
           const v = valores[i];
           return (
-            <li key={r.es} className={`flex gap-3 px-5 py-2.5 text-sm transition-colors duration-500 ${i === actual ? 'bg-red-50/60' : ''}`}>
+            <li key={r.es} className={`flex gap-3 px-5 py-2.5 text-sm transition-colors duration-500 ${i === actual ? 'bg-marca-suave/70' : ''}`}>
               <span className="w-5 shrink-0 text-center">{r.icono}</span>
               <span className="w-44 shrink-0 font-semibold text-slate-700">{tx(lang, r.es, r.gl)}</span>
               <span className="flex-1 min-w-0">
@@ -103,7 +103,7 @@ export function FichaEnConstruccion({ texto, segundos, lang, explicacion }: { te
                 ) : (
                   <span className="text-slate-700 animate-[aparecer_.4s_ease-out]">
                     {v}
-                    {i === actual && <span className="inline-block w-[2px] h-4 ml-0.5 align-middle bg-[#da291c] animate-pulse" />}
+                    {i === actual && <span className="inline-block w-[2px] h-4 ml-0.5 align-middle bg-marca animate-pulse" />}
                   </span>
                 )}
               </span>

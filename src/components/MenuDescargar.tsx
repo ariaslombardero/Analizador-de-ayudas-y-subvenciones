@@ -1,4 +1,4 @@
-// Menú «Descargar», igual que el de MencIA Licita: un botón y, para cada formato, para qué sirve.
+// Menú «Descargar»: un botón y, para cada formato, para qué sirve.
 import { ChevronDown, Download, Loader2 } from 'lucide-react';
 import { useEffect, useRef, useState } from 'react';
 

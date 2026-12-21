@@ -1,4 +1,5 @@
 @import "tailwindcss";
+@import "./marca/marca.css";
 /* Tailwind solo busca clases en el código. Si mirase en public/ o pruebas/, al borrar un logo o un PDF de prueba
    el servidor de desarrollo daría un error «ENOENT» hasta reiniciarlo. */
 @source not "../public";
@@ -128,6 +129,6 @@ body {
 /* Dato actual de la barra de navegación: su línea queda marcada hasta pasar a otro o cerrar la barra */
 .dato-actual {
   background: #fef9c3;
-  box-shadow: -10px 0 0 #fef9c3, -14px 0 0 #b8102a;
+  box-shadow: -10px 0 0 #fef9c3, -14px 0 0 var(--color-marca-oscuro);
   border-radius: 2px;
 }

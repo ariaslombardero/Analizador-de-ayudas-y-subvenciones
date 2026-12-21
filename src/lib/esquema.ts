@@ -194,10 +194,10 @@ export interface FichaModelo {
 }
 
 // ---------------------------------------------------------------------------
-// JSON Schema (subconjunto que admiten Gemini y Claude: sin mínimos ni máximos)
+// JSON Schema (subconjunto que admiten los proveedores con salida estructurada: sin mínimos ni máximos)
 // ---------------------------------------------------------------------------
 
-// `anyOf` con null es la forma de admitir «sin dato» que aceptan los dos proveedores.
+// `anyOf` con null es la forma de admitir «sin dato» que aceptan todos.
 const texto = { type: 'string' };
 const textoONulo = { anyOf: [{ type: 'string' }, { type: 'null' }] };
 const numeroONulo = { anyOf: [{ type: 'number' }, { type: 'null' }] };

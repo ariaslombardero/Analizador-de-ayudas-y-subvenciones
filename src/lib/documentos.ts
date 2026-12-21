@@ -1,6 +1,6 @@
 // Lectura de los documentos en el navegador. El PDF se guarda dos veces: en base64 para los modelos que lo leen
-// directamente (Gemini y Claude ven la maquetación y las tablas) y como texto por páginas, que sirve para comprobar
-// las citas y para los modelos que solo reciben texto (compatibles con OpenAI y servidores locales).
+// directamente (los modelos que lo admiten ven la maquetación y las tablas) y como texto por páginas, que sirve para comprobar
+// las citas y para los modelos que solo reciben texto (entre ellos, los locales).
 import type { Pagina } from './ficha';
 
 export interface Documento {
@@ -16,7 +16,7 @@ export interface Documento {
   url?: string | null;
 }
 
-/** Límites prácticos: Gemini y Claude aceptan unos 20-30 MB por petición entre todos los ficheros. */
+/** Límites prácticos: los servicios que leen el PDF aceptan unos 20-30 MB por petición entre todos los ficheros. */
 export const MAX_BYTES_TOTAL = 18 * 1024 * 1024;
 export const MAX_DOCUMENTOS = 6;
 

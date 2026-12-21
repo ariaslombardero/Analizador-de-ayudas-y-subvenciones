@@ -9,6 +9,8 @@ import { cn } from './lib/utils';
 import { ConfiguracionIa } from './components/ConfiguracionIa';
 import { useIa } from './lib/ia/useIa';
 import { NOMBRE_PROVEEDOR, destinoDe, leePdf } from './lib/ia/tipos';
+import { MARCA } from './marca';
+import { Pie } from './marca/Pie';
 import { resumenDecision } from './lib/resumen';
 import { actualizarGuardado, analizar, nombreCorto, proponerIdeas, traducir, type Analisis } from './lib/analisis';
 import { leerDocumento, MAX_BYTES_TOTAL, MAX_DOCUMENTOS, type Documento } from './lib/documentos';
@@ -106,9 +108,9 @@ const CopyButton = ({ text, label, copiedLabel }: { text: string; label: string;
       onClick={handleCopy}
       className="flex items-center gap-1.5 px-3 py-1.5 rounded-lg text-xs font-semibold transition-all cursor-pointer"
       style={{
-        background: copied ? '#16a34a18' : '#da291c12',
-        color: copied ? '#16a34a' : '#da291c',
-        border: `1px solid ${copied ? '#16a34a40' : '#da291c30'}`,
+        background: copied ? '#16a34a18' : 'color-mix(in srgb, var(--color-marca) 7%, transparent)',
+        color: copied ? '#16a34a' : 'var(--color-marca)',
+        border: `1px solid ${copied ? '#16a34a40' : 'color-mix(in srgb, var(--color-marca) 19%, transparent)'}`,
       }}
     >
       {copied ? <CheckCircle2 className="w-3.5 h-3.5" /> : <Copy className="w-3.5 h-3.5" />}
@@ -169,7 +171,7 @@ function COMPONENTES_MD(onVer: (dato: number) => void): Components {
             if (href?.startsWith('#ver/')) {
               const n = Number(href.slice(5));
               return (
-                <button type="button" onClick={() => onVer(n)} className="italic text-[#b8102a] underline decoration-dotted underline-offset-2 hover:decoration-solid cursor-pointer">
+                <button type="button" onClick={() => onVer(n)} className="italic text-marca-oscuro underline decoration-dotted underline-offset-2 hover:decoration-solid cursor-pointer">
                   {children}
                 </button>
               );
@@ -201,7 +203,7 @@ const GUIA: Record<Language, Array<{ titulo: string; items: string[] }>> = {
     {
       titulo: '1. Antes de empezar',
       items: [
-        'Pulsa «Configurar IA» en la cabecera y elige Gemini, Claude, un servicio compatible con OpenAI o un modelo local. La clave se guarda solo en este navegador.',
+        MARCA.ia.guia.castellano,
         'En «Perfil», tres pasos: 1) quiénes sois (tipo, provincia y, con el botón del INE, nombre y población), que decide si puedes solicitar cada ayuda; 2) vuestro territorio (economía, retos y planes: lo que no está en las estadísticas), y 3) qué buscáis (prioridades por ámbitos, en qué soléis pedir fondos y capacidad de gestión). Los pasos 2 y 3 son opcionales y mejoran la valoración y las ideas; las competencias legales se añaden solas según el tipo. Se puede exportar e importar.',
         'En el perfil, «Datos del INE» trae del Instituto Nacional de Estadística la población oficial y su evolución, los municipios por tamaño, la edad media, el envejecimiento y la dependencia de tu provincia, de un municipio o de varios (una mancomunidad), con el año y la tabla de cada dato. Solo pasan al perfil si los aceptas; «Actualizar» los vuelve a pedir.',
       ],
@@ -217,7 +219,7 @@ const GUIA: Record<Language, Array<{ titulo: string; items: string[] }>> = {
     {
       titulo: '3. Análisis',
       items: [
-        'Pulsa «Analizar convocatoria». Con Gemini y Claude verás la ficha construirse mientras el modelo lee. Debajo de los detalles verás cuánto tardó y cuánto texto generó.',
+        MARCA.ia.analizar.castellano,
         'Las ideas de proyecto se preparan aparte, en cuanto la ficha está lista: puedes leerla mientras llegan. Al final de la ficha puedes desactivarlo (útil con un modelo local lento) y pedirlas con el botón «Proponer ideas de proyecto».',
         'Cada dato lleva una cita literal. La aplicación comprueba que la cita está en el documento y que sus cifras y fechas son las del dato.',
         'La puntuación y la recomendación las calcula la aplicación. Avisa si la convocatoria está cerrada o probablemente cerrada.',
@@ -228,7 +230,7 @@ const GUIA: Record<Language, Array<{ titulo: string; items: string[] }>> = {
       items: [
         'Pulsa «sin verificar», «inferidos» o «no constan» en el resumen de trazabilidad: una barra fija abajo te lleva de un dato a otro con sus flechas o con las del teclado (Esc la cierra).',
         '«Revisar citas en el documento» repasa una a una las citas comprobadas: cada paso abre su página en el visor con la frase marcada.',
-        'Pulsa una página citada, como «(doc. 2, pág. 11)», para abrir el documento en el visor con la frase resaltada. Puedes seguir leyendo con la rueda. El dato que estás comprobando queda marcado en la ficha en amarillo, con una franja roja, hasta que cierras el visor o pasas a otro.',
+        'Pulsa una página citada, como «(doc. 2, pág. 11)», para abrir el documento en el visor con la frase resaltada. Puedes seguir leyendo con la rueda. El dato que estás comprobando queda marcado en la ficha en amarillo, con una franja de color al lado, hasta que cierras el visor o pasas a otro.',
         'Si analizaste por código BDNS, la ficha incluye el contraste con los datos oficiales: presupuesto, plazo, estado y enlaces.',
       ],
     },
@@ -253,7 +255,7 @@ const GUIA: Record<Language, Array<{ titulo: string; items: string[] }>> = {
     {
       titulo: '1. Antes de comezar',
       items: [
-        'Preme «Configurar IA» na cabeceira e elixe Gemini, Claude, un servizo compatible con OpenAI ou un modelo local. A chave gárdase só neste navegador.',
+        MARCA.ia.guia.gallego,
         'En «Perfil», tres pasos: 1) quen sodes (tipo, provincia e, co botón do INE, nome e poboación), que decide se podes solicitar cada axuda; 2) o voso territorio (economía, retos e plans: o que non está nas estatísticas), e 3) que buscades (prioridades por ámbitos, en que soedes pedir fondos e capacidade de xestión). Os pasos 2 e 3 son opcionais e melloran a valoración e as ideas; as competencias legais engádense soas segundo o tipo. Pódese exportar e importar.',
         'No perfil, «Datos do INE» trae do Instituto Nacional de Estatística a poboación oficial e a súa evolución, os concellos por tamaño, a idade media, o avellentamento e a dependencia da túa provincia, dun concello ou de varios (unha mancomunidade), co ano e a táboa de cada dato. Só pasan ao perfil se os aceptas; «Actualizar» pídeos de novo.',
       ],
@@ -269,7 +271,7 @@ const GUIA: Record<Language, Array<{ titulo: string; items: string[] }>> = {
     {
       titulo: '3. Análise',
       items: [
-        'Preme «Analizar convocatoria». Con Gemini e Claude verás a ficha construírse mentres o modelo le. Debaixo dos detalles verás canto tardou e canto texto xerou.',
+        MARCA.ia.analizar.gallego,
         'As ideas de proxecto prepáranse á parte, en canto a ficha está lista: podes lela mentres chegan. Ao final da ficha podes desactivalo (útil cun modelo local lento) e pedilas co botón «Propor ideas de proxecto».',
         'Cada dato leva unha cita literal. A aplicación comproba que a cita está no documento e que as súas cifras e datas son as do dato.',
         'A puntuación e a recomendación calcúlaas a aplicación. Avisa se a convocatoria está pechada ou probablemente pechada.',
@@ -280,7 +282,7 @@ const GUIA: Record<Language, Array<{ titulo: string; items: string[] }>> = {
       items: [
         'Preme «sen verificar», «inferidos» ou «non constan» no resumo de trazabilidade: unha barra fixa abaixo lévate dun dato a outro coas súas frechas ou coas do teclado (Esc pechaa).',
         '«Revisar citas no documento» repasa unha a unha as citas comprobadas: cada paso abre a súa páxina no visor coa frase marcada.',
-        'Preme unha páxina citada, como «(doc. 2, páx. 11)», para abrir o documento no visor coa frase resaltada. Podes seguir lendo coa roda. O dato que estás comprobando queda marcado na ficha en amarelo, cunha franxa vermella, ata que pechas o visor ou pasas a outro.',
+        'Preme unha páxina citada, como «(doc. 2, páx. 11)», para abrir o documento no visor coa frase resaltada. Podes seguir lendo coa roda. O dato que estás comprobando queda marcado na ficha en amarelo, cunha franxa de cor ao lado, ata que pechas o visor ou pasas a outro.',
         'Se analizaches por código BDNS, a ficha inclúe o contraste cos datos oficiais: orzamento, prazo, estado e ligazóns.',
       ],
     },
@@ -308,7 +310,7 @@ const GUIA: Record<Language, Array<{ titulo: string; items: string[] }>> = {
 const UI_STRINGS: Record<Language, Record<string, string>> = {
   castellano: {
     title: 'Analizador de ayudas y subvenciones',
-    subtitle: 'Diputación de Lugo · MencIA',
+    subtitle: MARCA.subtitulo.castellano,
     iaSinConfigurar: 'Configurar IA',
     history: 'Historial',
     castellano: 'Castellano',
@@ -318,7 +320,7 @@ const UI_STRINGS: Record<Language, Record<string, string>> = {
     welcomeDesc: 'Analiza convocatorias de ayudas, subvenciones y fondos públicos. Extrae cada dato con su cita literal, comprueba que la cita está en el documento y calcula el encaje con la entidad: ficha técnica, puntuación de prioridad e ideas de proyecto.',
     step0: 'Paso 0: Inteligencia artificial',
     step0_1: 'Pulsa el botón de IA de la cabecera.',
-    step0_2: 'Elige Gemini, Claude, un servicio compatible con OpenAI o un modelo local, e introduce la clave.',
+    step0_2: MARCA.ia.paso.castellano,
     step1: 'Paso 1: Entrada',
     step1_1: 'Adjunta la convocatoria: PDF, Word (.docx) o texto. Puedes añadir varios documentos (bases, anexos, ampliación de plazo).',
     step1_2: 'O pega el texto. Si además hay documentos, lo pegado se usa como notas.',
@@ -363,7 +365,6 @@ const UI_STRINGS: Record<Language, Record<string, string>> = {
     downloadJson: 'Descargar JSON',
     copyJson: 'Copiar JSON',
     analyzeNext: 'Analizar otra convocatoria',
-    footer: 'Analizador de ayudas y subvenciones · Diputación de Lugo · Desarrollado con IA generativa',
     emptyHistory: 'Todavía no hay análisis guardados.',
     storageNote: 'El historial se guarda en este navegador. No pases del 80 % para que funcione bien.',
     storageFull: 'No se pudo guardar en el historial: el almacenamiento del navegador está lleno.',
@@ -389,7 +390,7 @@ const UI_STRINGS: Record<Language, Record<string, string>> = {
   },
   gallego: {
     title: 'Analizador de axudas e subvencións',
-    subtitle: 'Deputación de Lugo · MencIA',
+    subtitle: MARCA.subtitulo.gallego,
     iaSinConfigurar: 'Configurar IA',
     history: 'Historial',
     castellano: 'Castelán',
@@ -399,7 +400,7 @@ const UI_STRINGS: Record<Language, Record<string, string>> = {
     welcomeDesc: 'Analiza convocatorias de axudas, subvencións e fondos públicos. Extrae cada dato coa súa cita literal, comproba que a cita está no documento e calcula o encaixe coa entidade: ficha técnica, puntuación de prioridade e ideas de proxecto.',
     step0: 'Paso 0: Intelixencia artificial',
     step0_1: 'Preme o botón de IA da cabeceira.',
-    step0_2: 'Elixe Gemini, Claude, un servizo compatible con OpenAI ou un modelo local, e introduce a chave.',
+    step0_2: MARCA.ia.paso.gallego,
     step1: 'Paso 1: Entrada',
     step1_1: 'Achega a convocatoria: PDF, Word (.docx) ou texto. Podes engadir varios documentos (bases, anexos, ampliación de prazo).',
     step1_2: 'Ou pega o texto. Se ademais hai documentos, o pegado úsase como notas.',
@@ -444,7 +445,6 @@ const UI_STRINGS: Record<Language, Record<string, string>> = {
     downloadJson: 'Descargar JSON',
     copyJson: 'Copiar JSON',
     analyzeNext: 'Analizar outra convocatoria',
-    footer: 'Analizador de axudas e subvencións · Deputación de Lugo · Desenvolvido con IA xerativa',
     emptyHistory: 'Aínda non hai análises gardadas.',
     storageNote: 'O historial gárdase neste navegador. Non pases do 80 % para que funcione ben.',
     storageFull: 'Non se puido gardar no historial: o almacenamento do navegador está cheo.',
@@ -940,7 +940,7 @@ export default function App() {
     setVisor({ doc: d.doc ? d.doc - 1 : Math.max(0, porNombre), pagina: d.pagina, cita: d.cita, dato: i });
   };
 
-  // ── Menú «Descargar» (los mismos formatos y textos que MencIA Licita) ──
+  // ── Menú «Descargar» ──
   const gl = lang === 'gallego';
   const tituloFicha = analisis?.ficha.nombre?.valor ?? undefined;
   const conOriginales = !!pantalla && !!fuentesVisor?.some((f) => f.tipo === 'pdf' && f.base64);
@@ -1089,9 +1089,9 @@ export default function App() {
           {/* En el móvil y la tableta el título va en su propia línea, debajo del logotipo y los botones: al lado no cabe */}
           <div className="flex flex-wrap lg:flex-nowrap items-center justify-between w-full lg:w-auto min-w-0 gap-x-1 gap-y-2 lg:gap-6">
             <div className="contents lg:flex lg:items-center lg:gap-6 lg:flex-1 lg:min-w-0">
-              <div className="h-5 min-[400px]:h-6 sm:h-11 flex items-center justify-center overflow-hidden shrink-0">
-                <img src="/images/mencia-rojo.svg" alt="MencIA — Estratexia de Intelixencia Artificial da Deputación de Lugo" className="h-full w-auto object-contain" />
-              </div>
+              <a href={MARCA.enlace} target="_blank" rel="noopener noreferrer" className={cn('flex items-center justify-center overflow-hidden shrink-0', MARCA.logoClase)}>
+                <img src={MARCA.logo} alt={MARCA.logoAlt} className="h-full w-auto object-contain" />
+              </a>
               <div className="order-last lg:order-none w-full lg:w-auto lg:border-l lg:border-slate-200 lg:pl-6 min-w-0">
                 <h1 className="font-bold text-base sm:text-lg lg:text-sm xl:text-lg leading-tight text-slate-900">{t.title}</h1>
                 <p className="hidden sm:block text-xs text-slate-500 font-medium truncate">{t.subtitle}</p>
@@ -1171,11 +1171,11 @@ export default function App() {
                   <div key={ci} className="space-y-6">
                     {columna.map((section) => (
                       <section key={section.titulo}>
-                        <h4 className="text-xs font-bold text-[#da291c] uppercase tracking-widest mb-3">{section.titulo}</h4>
+                        <h4 className="text-xs font-bold text-marca uppercase tracking-widest mb-3">{section.titulo}</h4>
                         <div className="space-y-3">
                           {section.items.map((item, ii) => (
                             <div key={ii} className="flex gap-3">
-                              <div className="w-1.5 h-1.5 rounded-full bg-[#da291c] mt-2 shrink-0" />
+                              <div className="w-1.5 h-1.5 rounded-full bg-marca mt-2 shrink-0" />
                               <p className="text-sm text-slate-600">{item}</p>
                             </div>
                           ))}
@@ -1187,7 +1187,7 @@ export default function App() {
               </div>
 
               <div className="mt-8 pt-6 border-t border-slate-100">
-                <h4 className="text-xs font-bold text-[#da291c] uppercase tracking-widest mb-3">{t.methodologyTitle}</h4>
+                <h4 className="text-xs font-bold text-marca uppercase tracking-widest mb-3">{t.methodologyTitle}</h4>
                 <p className="text-sm text-slate-600 mb-4">{t.methodologyDesc}</p>
                 <p className="text-sm font-semibold text-slate-700 mb-2">{t.methodologyIntegrity}</p>
                 <div className="space-y-2 bg-slate-50 rounded-xl p-4 border border-slate-100">
@@ -1334,8 +1334,8 @@ export default function App() {
         <div className="mb-8 flex flex-col md:flex-row items-start md:items-center justify-between gap-6 bg-white border border-slate-200 rounded-2xl p-6 shadow-sm">
           <div className="flex-1">
             <div className="flex items-center gap-3 mb-2">
-              <div className="bg-red-50 p-2 rounded-lg">
-                <HelpCircle className="w-5 h-5 text-[#da291c]" />
+              <div className="bg-marca-suave p-2 rounded-lg">
+                <HelpCircle className="w-5 h-5 text-marca" />
               </div>
               <h2 className="text-lg font-bold text-slate-900">{t.title}</h2>
             </div>
@@ -1378,14 +1378,14 @@ export default function App() {
                     return (
                       <div
                         key={item.id}
-                        className={cn('group p-3 rounded-lg border transition-all cursor-pointer relative', viendo ? 'border-[#da291c] bg-red-50/50' : 'border-slate-100 hover:border-slate-200 hover:bg-slate-50')}
+                        className={cn('group p-3 rounded-lg border transition-all cursor-pointer relative', viendo ? 'border-marca bg-marca-suave/60' : 'border-slate-100 hover:border-slate-200 hover:bg-slate-50')}
                         onClick={() => loadFromHistory(item)}
                         aria-current={viendo ? 'true' : undefined}
                       >
                         <div className="text-xs text-slate-400 mb-1 flex justify-between">
                           <span>
                             {new Date(item.date).toLocaleDateString()}
-                            {viendo && <span className="ml-2 font-semibold text-[#b8102a]">{lang === 'gallego' ? '· Estás a velo' : '· Lo estás viendo'}</span>}
+                            {viendo && <span className="ml-2 font-semibold text-marca-oscuro">{lang === 'gallego' ? '· Estás a velo' : '· Lo estás viendo'}</span>}
                           </span>
                           {item.score !== null && (
                             <span className="font-bold text-[10px]" style={{ color: rec ? COLOR_RECOMENDACION[rec] : '#64748b' }}>
@@ -1419,7 +1419,7 @@ export default function App() {
                 </div>
                 <div className="w-full bg-slate-200 rounded-full h-1.5 overflow-hidden">
                   <div
-                    className={cn('h-full transition-all duration-500', storageUsage / LIMITE_ALMACEN > 0.8 ? 'bg-red-500' : 'bg-[#da291c]')}
+                    className={cn('h-full transition-all duration-500', storageUsage / LIMITE_ALMACEN > 0.8 ? 'bg-red-500' : 'bg-marca')}
                     style={{ width: `${Math.max(2, Math.min(100, (storageUsage / LIMITE_ALMACEN) * 100))}%` }}
                   />
                 </div>
@@ -1464,7 +1464,7 @@ export default function App() {
                     onChange={(e) => setCodigoBdns(e.target.value.replace(/\D/g, ''))}
                     inputMode="numeric"
                     placeholder="917873"
-                    className="w-full sm:w-36 px-3 py-1.5 text-sm border border-slate-200 rounded-lg focus:outline-none focus:ring-2 focus:ring-[#da291c]/30 focus:border-[#da291c]"
+                    className="w-full sm:w-36 px-3 py-1.5 text-sm border border-slate-200 rounded-lg focus:outline-none focus:ring-2 focus:ring-marca/30 focus:border-marca"
                   />
                   <button
                     type="submit"
@@ -1502,7 +1502,7 @@ export default function App() {
                   onDragLeave={() => setIsDragging(false)}
                   onDrop={handleDrop}
                   onClick={() => fileInputRef.current?.click()}
-                  className={cn('border-2 border-dashed rounded-xl p-6 text-center cursor-pointer transition-all', isDragging ? 'border-[#da291c] bg-red-50' : 'border-slate-200 hover:border-slate-300 hover:bg-slate-50')}
+                  className={cn('border-2 border-dashed rounded-xl p-6 text-center cursor-pointer transition-all', isDragging ? 'border-marca bg-marca-suave' : 'border-slate-200 hover:border-slate-300 hover:bg-slate-50')}
                 >
                   <input
                     ref={fileInputRef}
@@ -1526,7 +1526,7 @@ export default function App() {
                   <ul className="space-y-1.5">
                     {docs.map((d, i) => (
                       <li key={`${d.nombre}-${i}`} className="flex items-center gap-3 px-3 py-2 rounded-lg border border-slate-200 bg-slate-50 text-sm">
-                        <FileText className="w-4 h-4 text-[#da291c] shrink-0" />
+                        <FileText className="w-4 h-4 text-marca shrink-0" />
                         <span className="font-medium text-slate-700 truncate flex-1">{d.nombre}</span>
                         <span className="text-[11px] text-slate-400 shrink-0">
                           {d.tipo === 'pdf' ? `${d.paginas.length} ${t.pages} · ` : ''}
@@ -1549,7 +1549,7 @@ export default function App() {
                 <textarea
                   value={inputText}
                   onChange={(e) => setInputText(e.target.value)}
-                  className="w-full h-28 resize-y rounded-xl border border-slate-200 p-4 text-sm focus:ring-2 focus:ring-[#da291c] focus:border-[#da291c] outline-none transition-all bg-slate-50 placeholder:text-slate-400"
+                  className="w-full h-28 resize-y rounded-xl border border-slate-200 p-4 text-sm focus:ring-2 focus:ring-marca focus:border-marca outline-none transition-all bg-slate-50 placeholder:text-slate-400"
                   placeholder={t.inputPlaceholder}
                 />
 
@@ -1653,7 +1653,7 @@ export default function App() {
                           onClick={() => setShowAudit(!showAudit)}
                           role="switch"
                           aria-checked={showAudit}
-                          className={cn('relative inline-flex h-5 w-9 shrink-0 cursor-pointer items-center rounded-full border-2 border-transparent transition-colors', showAudit ? 'bg-[#da291c]' : 'bg-slate-300')}
+                          className={cn('relative inline-flex h-5 w-9 shrink-0 cursor-pointer items-center rounded-full border-2 border-transparent transition-colors', showAudit ? 'bg-marca' : 'bg-slate-300')}
                         >
                           <span className="sr-only">{t.auditMode}</span>
                           <span aria-hidden="true" className={cn('pointer-events-none inline-block h-4 w-4 transform rounded-full bg-white shadow transition', showAudit ? 'translate-x-4' : 'translate-x-0')} />
@@ -1661,7 +1661,7 @@ export default function App() {
                       </div>
                     </div>
                     <p className="text-slate-400 italic">
-                      {t.auditModeDesc} · {NOMBRE_PROVEEDOR[analisis.proveedor]} · {analisis.modelo}
+                      {t.auditModeDesc} · {NOMBRE_PROVEEDOR[analisis.proveedor] ?? analisis.proveedor} · {analisis.modelo}
                       {analisis.medida?.segundos != null && ` · ${lang === 'gallego' ? 'ficha en' : 'ficha en'} ${analisis.medida.segundos.toLocaleString('es-ES')} s`}
                       {analisis.medida?.tokens != null && ` (${analisis.medida.tokens.toLocaleString('es-ES')} tokens ${lang === 'gallego' ? 'xerados' : 'generados'})`}
                       {analisis.medidaIdeas?.segundos != null && ` · ${lang === 'gallego' ? 'ideas en' : 'ideas en'} ${analisis.medidaIdeas.segundos.toLocaleString('es-ES')} s`}
@@ -1706,7 +1706,7 @@ export default function App() {
                               </option>
                             ))}
                           </select>
-                          <button onClick={() => setShowRegistro(true)} className="text-[#b8102a] hover:underline cursor-pointer">
+                          <button onClick={() => setShowRegistro(true)} className="text-marca-oscuro hover:underline cursor-pointer">
                             {lang === 'gallego' ? 'Ver o rexistro' : 'Ver el registro'}
                           </button>
                         </>
@@ -1755,7 +1755,7 @@ export default function App() {
                       </div>
                     ) : (
                       <h3 className="font-semibold text-slate-800 flex items-center gap-2">
-                        <CheckCircle2 className="w-4 h-4 text-[#da291c]" />
+                        <CheckCircle2 className="w-4 h-4 text-marca" />
                         {t.fullAnalysis}
                       </h3>
                     )}
@@ -1818,7 +1818,7 @@ export default function App() {
         </div>
       </main>
 
-      <footer className="mt-16 border-t border-slate-200 py-6 text-center text-xs text-slate-400">{t.footer}</footer>
+      <Pie lang={lang} />
     </div>
   );
 }

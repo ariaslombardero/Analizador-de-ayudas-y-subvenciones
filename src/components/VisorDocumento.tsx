@@ -305,7 +305,7 @@ export function VisorDocumento({ fuentes, nombres, objetivo, lang, onCerrar }: P
     <aside className="fixed top-0 right-0 z-40 h-full w-full lg:w-[46vw] bg-slate-100 border-l border-slate-300 shadow-2xl flex flex-col" aria-label={tx(lang, 'Visor del documento', 'Visor do documento')}>
       <div className="bg-white border-b border-slate-200 px-4 py-3 space-y-2">
         <div className="flex items-center gap-2">
-          <FileText className="w-4 h-4 text-[#da291c] shrink-0" />
+          <FileText className="w-4 h-4 text-marca shrink-0" />
           <span className="font-semibold text-sm text-slate-800 truncate flex-1">{fuente ? fuente.nombre : tx(lang, 'Documento', 'Documento')}</span>
           <button onClick={onCerrar} className="p-1.5 rounded-md hover:bg-slate-100 cursor-pointer" aria-label={tx(lang, 'Cerrar el visor', 'Pechar o visor')}>
             <X className="w-4 h-4 text-slate-500" />
@@ -321,7 +321,7 @@ export function VisorDocumento({ fuentes, nombres, objetivo, lang, onCerrar }: P
                   setDoc(i);
                 }}
                 title={f.nombre}
-                className={`px-2 py-0.5 rounded text-xs font-semibold border cursor-pointer ${i === doc ? 'bg-[#da291c] text-white border-[#da291c]' : 'bg-white text-slate-600 border-slate-200 hover:bg-slate-50'}`}
+                className={`px-2 py-0.5 rounded text-xs font-semibold border cursor-pointer ${i === doc ? 'bg-marca text-white border-marca' : 'bg-white text-slate-600 border-slate-200 hover:bg-slate-50'}`}
               >
                 doc. {i + 1}
               </button>

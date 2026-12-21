@@ -1,11 +1,11 @@
 import { useCallback, useEffect, useState } from 'react';
-import type { ConfigIa } from './tipos';
+import { migrarAntigua } from './externos';
+import { NOMBRE_PROVEEDOR, type ConfigIa } from './tipos';
 
 // Configuración de IA en el navegador: sessionStorage por defecto (se borra al cerrar la pestaña)
 // o localStorage si el usuario marca «Recordar». La lectura y escritura pueden fallar (navegación privada).
 
 const CLAVE = 'analizador.ia';
-const CLAVE_ANTIGUA = 'api_config'; // versión anterior: solo Gemini, siempre en localStorage
 
 function leer(): { config: ConfigIa | null; recordar: boolean } {
   for (const [almacen, recordar] of [
@@ -14,22 +14,20 @@ function leer(): { config: ConfigIa | null; recordar: boolean } {
   ] as const) {
     try {
       const v = almacen().getItem(CLAVE);
-      if (v) return { config: JSON.parse(v), recordar };
+      if (!v) continue;
+      const config = JSON.parse(v);
+      if (config?.proveedor in NOMBRE_PROVEEDOR) return { config, recordar };
+      // Un proveedor que esta versión no ofrece: se borra, con su clave
+      almacen().removeItem(CLAVE);
     } catch {
       // almacenamiento no disponible
     }
   }
-  // Migración de la configuración antigua de Gemini
   try {
-    const v = localStorage.getItem(CLAVE_ANTIGUA);
-    if (v) {
-      const a = JSON.parse(v);
-      localStorage.removeItem(CLAVE_ANTIGUA);
-      if (a?.provider === 'gemini' && a.apiKey) {
-        const config: ConfigIa = { proveedor: 'gemini', modelo: a.model || 'gemini-flash-latest', clave: a.apiKey };
-        localStorage.setItem(CLAVE, JSON.stringify(config));
-        return { config, recordar: true };
-      }
+    const config = migrarAntigua();
+    if (config) {
+      localStorage.setItem(CLAVE, JSON.stringify(config));
+      return { config, recordar: true };
     }
   } catch {
     // almacenamiento no disponible

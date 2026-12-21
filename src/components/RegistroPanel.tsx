@@ -80,7 +80,7 @@ export function RegistroPanel({ lang, hoy, onAbrir, onCerrar }: { lang: Idioma; 
       <div className="bg-slate-50 rounded-2xl shadow-2xl w-full max-w-6xl h-fit" onClick={(e) => e.stopPropagation()} role="dialog" aria-label={tx(lang, 'Registro de convocatorias', 'Rexistro de convocatorias')}>
         {/* Cabecera */}
         <div className="flex items-center gap-3 px-5 py-4 bg-white border-b border-slate-200 rounded-t-2xl">
-          <FolderOpen className="w-5 h-5 text-[#da291c]" />
+          <FolderOpen className="w-5 h-5 text-marca" />
           <div className="flex-1">
             <h2 className="font-bold text-slate-900">{tx(lang, 'Registro de convocatorias', 'Rexistro de convocatorias')}</h2>
             <p className="text-xs text-slate-500">
@@ -127,7 +127,7 @@ export function RegistroPanel({ lang, hoy, onAbrir, onCerrar }: { lang: Idioma; 
                     {resumen.proximas.map((e) => (
                       <li key={e.clave} className="flex gap-2">
                         <span className="font-semibold text-slate-700 shrink-0 tabular-nums">{fechaLarga(e.finSolicitud!, lang)}</span>
-                        <button onClick={() => onAbrir(e.analisis)} className="text-left text-slate-600 hover:text-[#b8102a] hover:underline line-clamp-1 cursor-pointer">
+                        <button onClick={() => onAbrir(e.analisis)} className="text-left text-slate-600 hover:text-marca-oscuro hover:underline line-clamp-1 cursor-pointer">
                           {e.titulo}
                         </button>
                       </li>
@@ -144,7 +144,7 @@ export function RegistroPanel({ lang, hoy, onAbrir, onCerrar }: { lang: Idioma; 
                   <ul className="space-y-1 text-xs">
                     {resumen.cerradasEnMarcha.map((e) => (
                       <li key={e.clave}>
-                        <button onClick={() => onAbrir(e.analisis)} className="text-left text-slate-600 hover:text-[#b8102a] hover:underline line-clamp-1 cursor-pointer">
+                        <button onClick={() => onAbrir(e.analisis)} className="text-left text-slate-600 hover:text-marca-oscuro hover:underline line-clamp-1 cursor-pointer">
                           {e.titulo}
                         </button>
                       </li>
@@ -182,7 +182,7 @@ export function RegistroPanel({ lang, hoy, onAbrir, onCerrar }: { lang: Idioma; 
                   {visibles.map((e) => (
                     <tr key={e.clave} className="align-top">
                       <td className="px-3 py-2 min-w-[16rem] max-w-sm">
-                        <button onClick={() => onAbrir(e.analisis)} className="text-left font-semibold text-slate-800 hover:text-[#b8102a] hover:underline line-clamp-3 cursor-pointer" title={tx(lang, 'Abrir el análisis', 'Abrir a análise')}>
+                        <button onClick={() => onAbrir(e.analisis)} className="text-left font-semibold text-slate-800 hover:text-marca-oscuro hover:underline line-clamp-3 cursor-pointer" title={tx(lang, 'Abrir el análisis', 'Abrir a análise')}>
                           {e.titulo}
                         </button>
                         <p className="text-slate-400 mt-0.5">
